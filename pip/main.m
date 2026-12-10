@@ -1,3 +1,4 @@
+#import "Localization.h"
 //
 //  main.m
 //  pip
@@ -28,8 +29,8 @@ item.keyEquivalentModifierMask = mask; \
 #define XSTRINGIFY(s) #s
 #define STRINGIFY(s) XSTRINGIFY(s)
 
-#define ADD_SCALE_ITEM(scale) [self addScaleMenuItemWithTitle:@"Scale " STRINGIFY(scale) keyEquivalent:@ STRINGIFY(scale) mask:NO andScale:100 * scale toMenu:menu];
-#define ADD_SCALE_ITEM_INVERSE(scale) [self addScaleMenuItemWithTitle:@"Scale 1/" STRINGIFY(scale) keyEquivalent:@ STRINGIFY(scale) mask:YES andScale:100 / scale toMenu:menu];
+#define ADD_SCALE_ITEM(scale) [self addScaleMenuItemWithTitle:([NSString stringWithFormat:L(@"Scale %@"), @ STRINGIFY(scale)]) keyEquivalent:@ STRINGIFY(scale) mask:NO andScale:100 * scale toMenu:menu];
+#define ADD_SCALE_ITEM_INVERSE(scale) [self addScaleMenuItemWithTitle:([NSString stringWithFormat:L(@"Scale %@"), @"1/" STRINGIFY(scale)]) keyEquivalent:@ STRINGIFY(scale) mask:YES andScale:100 / scale toMenu:menu];
 
 @interface MyApplicationDelegate : NSObject <NSApplicationDelegate> {
   NSApplication* app;
@@ -46,34 +47,35 @@ item.keyEquivalentModifierMask = mask; \
 
   NSMenu* menu;
   NSMenu* menubar = [[NSMenu alloc] init];
-  NSString* appName = [[NSProcessInfo processInfo] processName];
+  NSString* appName = PiPAppName();
 
   INIT_MENU(appName);
-  ADD_ITEM([@"About " stringByAppendingString:appName], orderFrontStandardAboutPanel:, @"");
+  ADD_ITEM(([NSString stringWithFormat:L(@"About %@"), appName]), orderFrontStandardAboutPanel:, @"");
   ADD_SEP();
-  ADD_ITEM(@"Preferences", showPreferencePanel:, @",");
+  ADD_ITEM(L(@"Preferences"), showPreferencePanel:, @",");
+  ADD_ITEM(L(@"Language…"), showLanguageSettings:, @"");
   ADD_SEP();
-  ADD_ITEM([@"Hide " stringByAppendingString:appName], hideAll, @"h");
-  ADD_ITEM([@"Quit " stringByAppendingString:appName], terminate:, @"q");
+  ADD_ITEM(([NSString stringWithFormat:L(@"Hide %@"), appName]), hideAll, @"h");
+  ADD_ITEM(([NSString stringWithFormat:L(@"Quit %@"), appName]), terminate:, @"q");
 
-  INIT_MENU(@"File");
-  ADD_ITEM(@"New", newWindow, @"n");
-  ADD_ITEM(@"Stream HLS", loadHLSStream:, @"l");
-  ADD_ITEM(@"Click Through", clickThrough:, @"c");
-  ADD_ITEM(@"Close", performClose:, @"w");
+  INIT_MENU(L(@"File"));
+  ADD_ITEM(L(@"New"), newWindow, @"n");
+  ADD_ITEM(L(@"Stream HLS"), loadHLSStream:, @"l");
+  ADD_ITEM(L(@"Click Through"), clickThrough:, @"c");
+  ADD_ITEM(L(@"Close"), performClose:, @"w");
 
-  INIT_MENU(@"Edit");
-  ADD_ITEM(@"Undo", undo, @"z");
-  ADD_ITEM(@"Redo", redo, @"Z");
+  INIT_MENU(L(@"Edit"));
+  ADD_ITEM(L(@"Undo"), undo, @"z");
+  ADD_ITEM(L(@"Redo"), redo, @"Z");
   ADD_SEP();
-  ADD_ITEM(@"Cut", cut:, @"x");
-  ADD_ITEM(@"Copy", copy:, @"c");
-  ADD_ITEM(@"Paste", paste:, @"v");
+  ADD_ITEM(L(@"Cut"), cut:, @"x");
+  ADD_ITEM(L(@"Copy"), copy:, @"c");
+  ADD_ITEM(L(@"Paste"), paste:, @"v");
   ADD_SEP();
-  ADD_ITEM(@"Delete", delete:, @"");
-  ADD_ITEM(@"Select All", selectAll:, @"a");
+  ADD_ITEM(L(@"Delete"), delete:, @"");
+  ADD_ITEM(L(@"Select All"), selectAll:, @"a");
 
-  INIT_MENU(@"Window");
+  INIT_MENU(L(@"Window"));
   ADD_SCALE_ITEM(1);
   ADD_SCALE_ITEM(2);
   ADD_SCALE_ITEM(3);
@@ -82,13 +84,13 @@ item.keyEquivalentModifierMask = mask; \
   ADD_SCALE_ITEM_INVERSE(3);
   ADD_SCALE_ITEM_INVERSE(4);
   ADD_SEP();
-  ADD_ITEM_MASK(@"Zoom", performZoom:, @"z", NSEventModifierFlagCommand | NSEventModifierFlagOption);
-  ADD_ITEM(@"Fullscreen", toggleFullScreen:, @"f");
-  ADD_ITEM(@"Minimize", performMiniaturize:, @"m");
-  ADD_ITEM(@"Always on top", toggleFloat, @"a");
-  ADD_ITEM(@"Join all spaces", togglePin, @"j");
-  ADD_ITEM(@"Bring All to Front", arrangeInFront:, @"");
-  ADD_ITEM(@"Toggle Native PiP", toggleNativePip, @"p");
+  ADD_ITEM_MASK(L(@"Zoom"), performZoom:, @"z", NSEventModifierFlagCommand | NSEventModifierFlagOption);
+  ADD_ITEM(L(@"Fullscreen"), toggleFullScreen:, @"f");
+  ADD_ITEM(L(@"Minimize"), performMiniaturize:, @"m");
+  ADD_ITEM(L(@"Always on top"), toggleFloat, @"a");
+  ADD_ITEM(L(@"Join all spaces"), togglePin, @"j");
+  ADD_ITEM(L(@"Bring All to Front"), arrangeInFront:, @"");
+  ADD_ITEM(L(@"Toggle Native PiP"), toggleNativePip, @"p");
 
   [app setMainMenu:menubar];
 
@@ -171,9 +173,13 @@ item.keyEquivalentModifierMask = mask; \
 }
 
 - (void)showPreferencePanel:(id)sender{
-  if(global_pref) return;
-  global_pref = [[Preferences alloc] init];
+  if(!global_pref) global_pref = [[Preferences alloc] init];
   [global_pref makeKeyAndOrderFront:self];
+}
+
+- (void)showLanguageSettings:(id)sender {
+  [self showPreferencePanel:sender];
+  [global_pref focusLanguageSelector];
 }
 
 -(BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)sender{
@@ -183,6 +189,7 @@ item.keyEquivalentModifierMask = mask; \
 @end
 
 int main(int argc, const char * argv[]) {
+  PiPConfigureLanguage();
   [[[MyApplicationDelegate alloc] initWithApp:[NSApplication sharedApplication]] run];
   return 0;
 }

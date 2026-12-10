@@ -34,3 +34,13 @@ if(${AIRPLAY_SUPPORT_ENABLED} EQUAL 1)
 else()
   target_compile_definitions(pip PUBLIC NO_AIRPLAY)
 endif()
+
+# The command-line executable uses the same localization resources as PiP.app.
+add_custom_target(pip_localizations ALL)
+foreach(language en zh-Hans zh-Hant ja ko ru)
+  add_custom_command(TARGET pip_localizations POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+      "${CMAKE_CURRENT_SOURCE_DIR}/pip/${language}.lproj"
+      "${CMAKE_CURRENT_BINARY_DIR}/${language}.lproj")
+endforeach()
+add_dependencies(pip pip_localizations)

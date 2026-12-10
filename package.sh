@@ -5,7 +5,7 @@ cd $SRC_ROOT_DIR
 
 xcodebuild -alltargets archive
 
-APP_DIR="build/Release/PiP.app"
+APP_DIR="build/Release/PIPmini.app"
 PLIST="$APP_DIR/Contents/Info.plist"
 
 NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleName" $PLIST)

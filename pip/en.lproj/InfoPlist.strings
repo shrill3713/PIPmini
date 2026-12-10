@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "PIPmini";
+"CFBundleName" = "PIPmini";
+"NSCameraUsageDescription" = "PIPmini needs access to your camera to capture video.";

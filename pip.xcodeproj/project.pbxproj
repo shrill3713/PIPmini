@@ -147,11 +147,14 @@
 		55FEB9A7 /* airplaySender.m in Sources */ = {isa = PBXBuildFile; fileRef = 55FEB9A2 /* airplaySender.m */; };
 		55FEB9A8 /* frame_capture.m in Sources */ = {isa = PBXBuildFile; fileRef = 55FEB9A4 /* frame_capture.m */; };
 		55FEB9A9 /* video_encoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 55FEB9A6 /* video_encoder.m */; };
+		91C88A86A80FBAC842FB0137 /* Localization.m in Sources */ = {isa = PBXBuildFile; fileRef = 1B3DD6EE55CFB83E7CE6F24B; };
+		87E67DC81B9D2A3CBCDFC3B7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 052418425EDA341B8BA6E1B8; };
+		5B8A199BB6CD693ED69D545D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C862B8FC4443CB626FA4653D; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		551EB2A5243B49AB002C6D34 /* cgs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cgs.h; sourceTree = "<group>"; };
-		552115841FDD120F00F90350 /* PiP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PiP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		552115841FDD120F00F90350 /* PiP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PIPmini.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		55338C04281AA9C200AC997B /* preferences.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = preferences.h; sourceTree = "<group>"; };
 		55338C05281AA9C200AC997B /* preferences.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = preferences.m; sourceTree = "<group>"; };
 		5547F62D28144BEF00E22975 /* libairplay.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libairplay.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -325,6 +328,20 @@
 		55FEB9A5 /* video_encoder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = video_encoder.h; sourceTree = "<group>"; };
 		55FEB9A6 /* video_encoder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = video_encoder.m; sourceTree = "<group>"; };
 		55FEB9AA /* ScreenCaptureKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScreenCaptureKit.framework; path = /System/Volumes/Data/Library/Developer/CommandLineTools/SDKs/MacOSX12.3.sdk/System/Library/Frameworks/ScreenCaptureKit.framework; sourceTree = "<group>"; };
+		001F55B696B9568100126AB2 /* Localization.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Localization.h; sourceTree = "<group>"; };
+		1B3DD6EE55CFB83E7CE6F24B /* Localization.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Localization.m; sourceTree = "<group>"; };
+		6D50C18DD8BECB4A92DAD382 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "en.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		46D8E9EA77FB6A185095C5E8 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		1B10D482E4794FB409973CE6 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		66C6CBCD97D59D30FC43EACA /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ja"; path = "ja.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		3257F3962374031E2055C4F2 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ko"; path = "ko.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		9DA4691BE8C526893D0D8508 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru"; path = "ru.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		BAAEBFB0B94B5705E3AC7EB1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "en.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		CD1162C465A938CBF1C0CBE7 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B6C7A0E0A7FAB236911D47A1 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A7B2DC1F49AD24D40EC03D1E /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ja"; path = "ja.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		35B76A3CA06E8AB2408D27A1 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ko"; path = "ko.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		653B5F0F3E0868353F97C8B2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru"; path = "ru.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -545,6 +562,10 @@
 		55ABC4BA1FD2CB91005278DB /* pip */ = {
 			isa = PBXGroup;
 			children = (
+				001F55B696B9568100126AB2 /* Localization.h */,
+				1B3DD6EE55CFB83E7CE6F24B /* Localization.m */,
+				052418425EDA341B8BA6E1B8 /* Localizable.strings */,
+				C862B8FC4443CB626FA4653D /* InfoPlist.strings */,
 				5547F7262814679C00E22975 /* H264Decoder.h */,
 				5547F7252814679C00E22975 /* H264Decoder.m */,
 				5547F72B2814679D00E22975 /* HLSPlayer.h */,
@@ -754,6 +775,11 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				"zh-Hant",
+				"ja",
+				"ko",
+				"ru",
 			);
 			mainGroup = 55ABC4AF1FD2CB91005278DB;
 			productRefGroup = 55ABC4B91FD2CB91005278DB /* Products */;
@@ -772,6 +798,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				554AA7FC1FDDB16200233377 /* Media.xcassets in Resources */,
+				87E67DC81B9D2A3CBCDFC3B7 /* Localizable.strings in Resources */,
+				5B8A199BB6CD693ED69D545D /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -782,6 +810,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				91C88A86A80FBAC842FB0137 /* Localization.m in Sources */,
 				55338C06281AA9C200AC997B /* preferences.m in Sources */,
 				55E7C03C246D4AC000BE7DD9 /* metalRenderer.m in Sources */,
 				559059281FDD13810003B647 /* main.m in Sources */,
@@ -874,6 +903,11 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXVariantGroup section */
+		052418425EDA341B8BA6E1B8 /* Localizable.strings */ = {isa = PBXVariantGroup; children = (6D50C18DD8BECB4A92DAD382, 46D8E9EA77FB6A185095C5E8, 1B10D482E4794FB409973CE6, 66C6CBCD97D59D30FC43EACA, 3257F3962374031E2055C4F2, 9DA4691BE8C526893D0D8508); name = Localizable.strings; sourceTree = "<group>"; };
+		C862B8FC4443CB626FA4653D /* InfoPlist.strings */ = {isa = PBXVariantGroup; children = (BAAEBFB0B94B5705E3AC7EB1, CD1162C465A938CBF1C0CBE7, B6C7A0E0A7FAB236911D47A1, A7B2DC1F49AD24D40EC03D1E, 35B76A3CA06E8AB2408D27A1, 653B5F0F3E0868353F97C8B2); name = InfoPlist.strings; sourceTree = "<group>"; };
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		552115921FDD120F00F90350 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -898,8 +932,8 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				OTHER_LDFLAGS = "$(inherited)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.boggyb.PiP;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.pipmini.app;
+				PRODUCT_NAME = PIPmini;
 			};
 			name = Debug;
 		};
@@ -926,8 +960,8 @@
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				OTHER_LDFLAGS = "$(inherited)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.boggyb.PiP;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.pipmini.app;
+				PRODUCT_NAME = PIPmini;
 			};
 			name = Release;
 		};

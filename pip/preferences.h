@@ -20,6 +20,7 @@ NSObject* getPrefOption(NSString* key);
 void setPref(NSString* key, NSObject* val);
 
 @interface Preferences : NSPanel<NSWindowDelegate, NSTableViewDelegate, NSTableViewDataSource>
+- (void)focusLanguageSelector;
 
 @end
 

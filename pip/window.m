@@ -1,3 +1,4 @@
+#import "Localization.h"
 //
 //  Window.m
 //  pip
@@ -56,7 +57,7 @@ INC_IMG(pop_no_pad);
 INC_IMG(play_no_pad);
 INC_IMG(pause_no_pad);
 
-#define DEFAULT_TITLE @"(right click to begin)"
+#define DEFAULT_TITLE L(@"(right click to begin)")
 #define HLS_BUTTON_IMAGE_SIZE 20
 
 static CGRect kStartRect = {
@@ -231,8 +232,8 @@ static void bringWindoToForeground(CGWindowID wid){
 
 static void request_permission(const char* perm_string){
   NSAlert *alert = [[NSAlert alloc] init];
-  [alert setMessageText:[NSString stringWithFormat:@"Missing %s permission. Please do the needful!", perm_string]];
-  [alert addButtonWithTitle:@"Ok"];
+  [alert setMessageText:[NSString stringWithFormat:L(@"%@ needs %s permission. Please enable it in System Settings."), PiPAppName(), perm_string]];
+  [alert addButtonWithTitle:L(@"Ok")];
   [alert runModal];
   [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:[NSString stringWithFormat:@"x-apple.systempreferences:com.apple.preference.security?Privacy_%s", perm_string]]];
 }
@@ -702,6 +703,12 @@ static NSImage* hls_button_image(NSImage* img){
   return self;
 }
 
+- (void)setToolTip:(NSString *)text {
+  [super setToolTip:text];
+  button.toolTip = text;
+  [button setAccessibilityLabel:text];
+}
+
 - (void)setImage:(NSImage*) img{
   int iconLen = radius * self.imageScale;
   [img setSize:NSMakeSize(iconLen, iconLen)];
@@ -934,15 +941,18 @@ static NSImage* hls_button_image(NSImage* img){
 
   popbutt = [[VButton alloc] initWithRadius:buttonRadius andImage:GET_IMG(pop) andImageScale:butScale];
   [popbutt setDelegate:self];
+  popbutt.toolTip = L(@"Toggle Native PiP");
   [popbutt setFrameOrigin:NSMakePoint(round((NSWidth([butCont bounds]) - NSWidth([popbutt frame])) / 2) - (buttonRadius + 7.5), 0)];
   [butCont addSubview:popbutt];
 
   playbutt = [[VButton alloc] initWithRadius:buttonRadius andImage:GET_IMG(play) andImageScale:butScale];
   [playbutt setDelegate:self];
+  playbutt.toolTip = L(@"Play/Pause");
   [playbutt setFrameOrigin:NSMakePoint(round((NSWidth([butCont bounds]) - NSWidth([playbutt frame])) / 2) + (buttonRadius + 7.5), 0)];
   [butCont addSubview:playbutt];
 
   hlsSeekSlider = [[SeekSlider alloc] initWithFrame:NSMakeRect(45, 5, 70, 20)];
+  [hlsSeekSlider setAccessibilityLabel:L(@"Playback position")];
   [hlsSeekSlider setMinValue:0.0];
   [hlsSeekSlider setMaxValue:1.0];
   [hlsSeekSlider setDoubleValue:0.0];
@@ -983,6 +993,7 @@ static NSImage* hls_button_image(NSImage* img){
 
   // Create horizontal volume slider
   hlsVolumeSlider = [[NSSlider alloc] initWithFrame:NSMakeRect(5, 27, 50, 20)];
+  [hlsVolumeSlider setAccessibilityLabel:L(@"Volume")];
   [hlsVolumeSlider setMinValue:0.0];
   [hlsVolumeSlider setMaxValue:1.0];
   [hlsVolumeSlider setDoubleValue:1.0]; // Default to full volume
@@ -999,6 +1010,7 @@ static NSImage* hls_button_image(NSImage* img){
   [hlsPlayButton setBordered:NO];
   [hlsPlayButton setImage:hls_button_image(GET_IMG(play_no_pad))];
   [hlsPlayButton setImagePosition:NSImageOnly];
+  [hlsPlayButton setAccessibilityLabel:L(@"Play/Pause")];
   [hlsPlayButton setTarget:self];
   [hlsPlayButton setAction:@selector(togglePlayback)];
   [hlsPlayButton setTranslatesAutoresizingMaskIntoConstraints:NO];
@@ -1024,6 +1036,7 @@ static NSImage* hls_button_image(NSImage* img){
   [hlsPopButton setBordered:NO];
   [hlsPopButton setImage:hls_button_image(GET_IMG(pop_no_pad))];
   [hlsPopButton setImagePosition:NSImageOnly];
+  [hlsPopButton setAccessibilityLabel:L(@"Toggle Native PiP")];
   [hlsPopButton setTarget:self];
   [hlsPopButton setAction:@selector(toggleNativePip)];
   [hlsPopButton setTranslatesAutoresizingMaskIntoConstraints:NO];
@@ -1121,7 +1134,7 @@ static NSImage* hls_button_image(NSImage* img){
 }
 
 - (void)setOwner:(NSString*)owner withTitle:(NSString*) title{
-  if(!owner) owner = @"PiP";
+  if(!owner) owner = PiPAppName();
   [self setTitle:[NSString localizedStringWithFormat:@"%@ - %@", owner, title]];
 }
 
@@ -1187,6 +1200,7 @@ static NSImage* hls_button_image(NSImage* img){
 }
 
 - (void)setupPushPin:(bool)active{
+  pinbutt.toolTip = L(@"Join all spaces");
   [pinbutt setImage:active ? GET_IMG(pinned) : GET_IMG(pin)];
 }
 
@@ -1494,10 +1508,10 @@ static NSImage* hls_button_image(NSImage* img){
   // Show error to user
   dispatch_async(dispatch_get_main_queue(), ^{
     NSAlert *errorAlert = [[NSAlert alloc] init];
-    [errorAlert setMessageText:@"HLS Stream Error"];
-    NSString *errorDescription = error.localizedDescription ?: @"Unknown error occurred";
-    [errorAlert setInformativeText:[NSString stringWithFormat:@"Failed to load HLS stream:\n\n%@", errorDescription]];
-    [errorAlert addButtonWithTitle:@"OK"];
+    [errorAlert setMessageText:L(@"HLS Stream Error")];
+    NSString *errorDescription = error.localizedDescription ?: L(@"Unknown error occurred");
+    [errorAlert setInformativeText:[NSString stringWithFormat:L(@"Failed to load HLS stream:\n\n%@"), errorDescription]];
+    [errorAlert addButtonWithTitle:L(@"OK")];
     [errorAlert setAlertStyle:NSAlertStyleWarning];
     [errorAlert runModal];
   });
@@ -1768,7 +1782,7 @@ static NSImage* hls_button_image(NSImage* img){
 //    NSLog(@"%@", dict);
     CGDirectDisplayID did = [dict[@"NSScreenNumber"] intValue];
 
-    NSString* windowTitle = [NSString stringWithFormat:@"Display %u", did];
+    NSString* windowTitle = [NSString stringWithFormat:L(@"Display %u"), did];
     if (@available(macOS 10.15, *)) windowTitle = [NSString stringWithFormat:@"%@", [screen localizedName]];
 
     WindowSel* sel = [WindowSel getDefault];
@@ -1876,13 +1890,13 @@ static NSImage* hls_button_image(NSImage* img){
   }
 
   if(display_menu.numberOfItems > 0){
-    ADD_MENU_ITEM(theMenu, @"Display", nil, GET_REL_IMG(display), {
+    ADD_MENU_ITEM(theMenu, L(@"Display"), nil, GET_REL_IMG(display), {
       [item setSubmenu:display_menu];
     })
   }
 
   if(window_menu.numberOfItems > 0){
-    ADD_MENU_ITEM(theMenu, @"Window", nil, GET_REL_IMG(windows), {
+    ADD_MENU_ITEM(theMenu, L(@"Window"), nil, GET_REL_IMG(windows), {
       [item setSubmenu:window_menu];
     })
   }
@@ -1898,12 +1912,12 @@ static NSImage* hls_button_image(NSImage* img){
     })
   }
   if(camera_menu.numberOfItems > 0){
-    ADD_MENU_ITEM(theMenu, @"Camera", nil, GET_REL_IMG(camera), {
+    ADD_MENU_ITEM(theMenu, L(@"Camera"), nil, GET_REL_IMG(camera), {
       [item setSubmenu:camera_menu];
     })
   }
 
-  ADD_MENU_ITEM(theMenu, @"Stream HLS", @selector(loadHLSStream:), GET_REL_IMG(hls))
+  ADD_MENU_ITEM(theMenu, L(@"Stream HLS"), @selector(loadHLSStream:), GET_REL_IMG(hls))
 #ifndef NO_AIRPLAY
   if (airplay_sender_enabled && [self is_capturing]) {
     // Show start/stop options based on senderQueue state
@@ -1932,12 +1946,12 @@ static NSImage* hls_button_image(NSImage* img){
         })
       }
       if (airplaySendMenu.numberOfItems > 0) {
-        ADD_MENU_ITEM(theMenu, @"AirPlay Mirror to...", nil, GET_REL_IMG(airplay), {
+        ADD_MENU_ITEM(theMenu, L(@"AirPlay Mirror to..."), nil, GET_REL_IMG(airplay), {
           [item setSubmenu:airplaySendMenu];
         })
       }
     } else {
-      NSString *mirroringTitle = [NSString stringWithFormat:@"Stop Mirroring to %@", connectedSenderReceiver.name];
+      NSString *mirroringTitle = [NSString stringWithFormat:L(@"Stop Mirroring to %@"), connectedSenderReceiver.name];
       ADD_MENU_ITEM(theMenu, mirroringTitle, @selector(stopAirPlayMirroring:), GET_REL_IMG(airplay_stop))
     }
   }
@@ -1952,7 +1966,7 @@ end:
 
       for (NSDictionary *quality in qualities) {
         NSString *qualityName = quality[@"name"];
-        NSMenuItem *qualityItem = [qualityMenu addItemWithTitle:qualityName action:@selector(selectHLSQuality:) keyEquivalent:@""];
+        NSMenuItem *qualityItem = [qualityMenu addItemWithTitle:L(qualityName) action:@selector(selectHLSQuality:) keyEquivalent:@""];
         [qualityItem setTarget:self];
         [qualityItem setRepresentedObject:quality];
 
@@ -1962,7 +1976,7 @@ end:
         }
       }
 
-      ADD_MENU_ITEM(theMenu, @"Video Quality", nil, NULL, {
+      ADD_MENU_ITEM(theMenu, L(@"Video Quality"), nil, NULL, {
         [item setSubmenu:qualityMenu];
       })
     }
@@ -2002,7 +2016,7 @@ end:
     }
 
     if (resolutionMenu.numberOfItems > 0) {
-      ADD_MENU_ITEM(theMenu, @"Camera Resolution", nil, NULL, {
+      ADD_MENU_ITEM(theMenu, L(@"Camera Resolution"), nil, NULL, {
         [item setSubmenu:resolutionMenu];
       })
     }
@@ -2011,11 +2025,11 @@ end:
   if(!pvc && ([self is_capturing] || is_airplay_session || is_hls_session)){
     NSSize cropSize = [imageView.renderer cropRect].size;
     bool can_crop = cropSize.width * cropSize.height == 0;
-    ADD_MENU_ITEM(theMenu, (can_crop ? @"Select region" : @"Deselect region"), can_crop ? @selector(selectRegion:) : @selector(clearSelection:), (can_crop ? GET_REL_IMG(crop) : GET_REL_IMG(uncrop)))
+    ADD_MENU_ITEM(theMenu, (can_crop ? L(@"Select region") : L(@"Deselect region")), can_crop ? @selector(selectRegion:) : @selector(clearSelection:), (can_crop ? GET_REL_IMG(crop) : GET_REL_IMG(uncrop)))
   }
 
   if([self is_capturing]){
-    ADD_MENU_ITEM(theMenu, @"Stop Preview", @selector(changeWindow:), GET_REL_IMG(stop), {
+    ADD_MENU_ITEM(theMenu, L(@"Stop Preview"), @selector(changeWindow:), GET_REL_IMG(stop), {
       [item setRepresentedObject:[WindowSel getDefault]];
     })
   }
@@ -2023,6 +2037,7 @@ end:
   if(!pvc){
     NSSlider* slider = [[NSSlider alloc] init];
 
+    [slider setAccessibilityLabel:L(@"Opacity")];
     [slider setTarget:self];
     [slider setMinValue:0.1];
     [slider setMaxValue:1.0];
@@ -2047,7 +2062,7 @@ end:
     [theMenu addItem:itemSlider];
   }
 
-  ADD_MENU_ITEM(theMenu, ([NSString stringWithFormat:@"%s native pip", (pvc ? "Exit" : "Enter")]), @selector(toggleNativePip), (pvc ? GET_REL_IMG(pop_in) : GET_REL_IMG(pop_out)))
+  ADD_MENU_ITEM(theMenu, ((pvc ? L(@"Exit native PiP") : L(@"Enter native PiP"))), @selector(toggleNativePip), (pvc ? GET_REL_IMG(pop_in) : GET_REL_IMG(pop_out)))
 
   [NSMenu popUpContextMenu:theMenu withEvent:theEvent forView:rootView];
 }
@@ -3070,13 +3085,15 @@ end:
   // Update button positions - position from right edge
   if (hlsCancelButton) {
     NSRect cancelFrame = [hlsCancelButton frame];
-    cancelFrame.origin.x = contentWidth - 75 + 20; // Right edge minus button width plus padding
+    cancelFrame.size.width = MAX(75, hlsCancelButton.intrinsicContentSize.width);
+    cancelFrame.origin.x = contentWidth - MAX(75, hlsCancelButton.intrinsicContentSize.width) + 20; // Right edge minus button width plus padding
     [hlsCancelButton setFrame:cancelFrame];
   }
 
   if (hlsLoadButton) {
     NSRect loadFrame = [hlsLoadButton frame];
-    loadFrame.origin.x = contentWidth - 160 + 20; // Right edge minus both buttons width plus padding
+    loadFrame.size.width = MAX(75, hlsLoadButton.intrinsicContentSize.width);
+    loadFrame.origin.x = contentWidth - MAX(75, hlsCancelButton.intrinsicContentSize.width) - MAX(75, hlsLoadButton.intrinsicContentSize.width) - 10 + 20; // Right edge minus both buttons width plus padding
     [hlsLoadButton setFrame:loadFrame];
   }
 }
@@ -3126,18 +3143,22 @@ end:
 
   // Create label
   NSTextField *label = [[NSTextField alloc] initWithFrame:NSMakeRect(20, 85, contentWidth, 17)];
-  [label setStringValue:@"Enter HLS Stream URL/cURL (m3u8):"];
+  [label setStringValue:L(@"Enter HLS Stream URL/cURL (m3u8):")];
   [label setBezeled:NO];
   [label setDrawsBackground:NO];
   [label setEditable:NO];
   [label setSelectable:NO];
   [label setTextColor:[NSColor whiteColor]];
   [label setFont:[NSFont systemFontOfSize:13]];
+  [label setLineBreakMode:NSLineBreakByTruncatingTail];
+  [label setToolTip:label.stringValue];
+  [label setAutoresizingMask:NSViewWidthSizable];
   [hlsInputView addSubview:label];
 
   // Create text field
   hlsInputField = [[NSTextField alloc] initWithFrame:NSMakeRect(20, 50, contentWidth, 22)];
   [hlsInputField setStringValue:lastSuccessfulHLSURL ?: @""];
+  [hlsInputField setAccessibilityLabel:L(@"Enter HLS Stream URL/cURL (m3u8):")];
   [hlsInputField setEditable:YES];
   [hlsInputField setSelectable:YES];
   [hlsInputField setBezeled:YES];
@@ -3159,7 +3180,7 @@ end:
 
   // Create buttons - position from right edge
   hlsCancelButton = [[NSButton alloc] initWithFrame:NSMakeRect(contentWidth - 75 + 20, 12, 75, 28)];
-  [hlsCancelButton setTitle:@"Cancel"];
+  [hlsCancelButton setTitle:L(@"Cancel")];
   [hlsCancelButton setButtonType:NSButtonTypeMomentaryPushIn];
   [hlsCancelButton setBezelStyle:NSBezelStyleRounded];
   [hlsCancelButton setKeyEquivalent:@"\e"];
@@ -3169,7 +3190,7 @@ end:
   [hlsInputView addSubview:hlsCancelButton];
 
   hlsLoadButton = [[NSButton alloc] initWithFrame:NSMakeRect(contentWidth - 160 + 20, 12, 75, 28)];
-  [hlsLoadButton setTitle:@"Load"];
+  [hlsLoadButton setTitle:L(@"Load")];
   [hlsLoadButton setButtonType:NSButtonTypeMomentaryPushIn];
   [hlsLoadButton setBezelStyle:NSBezelStyleRounded];
   [hlsLoadButton setKeyEquivalent:@"\r"];
@@ -3180,6 +3201,8 @@ end:
 
   // Add to root view
   [rootView addSubview:hlsInputView positioned:NSWindowAbove relativeTo:nil];
+
+  [self updateHLSInputViewLayout];
 
   // Observe window resize to update layout
   [[NSNotificationCenter defaultCenter] addObserver:self
@@ -3254,7 +3277,7 @@ end:
     // Show error briefly
     NSBeep();
     [hlsInputField setStringValue:@""];
-    [hlsInputField setPlaceholderString:@"Invalid URL or curl command - please try again"];
+    [hlsInputField setPlaceholderString:L(@"Invalid URL or curl command - please try again")];
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
       if (hlsInputField) {
         [hlsInputField setPlaceholderString:@""];
@@ -3422,9 +3445,9 @@ end:
     [self setOwner:nil withTitle:DEFAULT_TITLE];
 
     NSAlert *alert = [[NSAlert alloc] init];
-    [alert setMessageText:@"AirPlay Disconnected"];
-    [alert setInformativeText:[NSString stringWithFormat:@"Connection to %@ was lost.", receiver.name]];
-    [alert addButtonWithTitle:@"OK"];
+    [alert setMessageText:L(@"AirPlay Disconnected")];
+    [alert setInformativeText:[NSString stringWithFormat:L(@"Connection to %@ was lost."), receiver.name]];
+    [alert addButtonWithTitle:L(@"OK")];
     [alert setAlertStyle:NSAlertStyleInformational];
     [alert runModal];
   }
@@ -3479,9 +3502,9 @@ end:
 
   if (!client || connect_result != 0) {
     NSAlert *alert = [[NSAlert alloc] init];
-    [alert setMessageText:@"Connection Error"];
-    [alert setInformativeText:[NSString stringWithFormat:@"Failed to connect to %@\n\nPlease check that the receiver is on the same network.", receiver.name]];
-    [alert addButtonWithTitle:@"OK"];
+    [alert setMessageText:L(@"Connection Error")];
+    [alert setInformativeText:[NSString stringWithFormat:L(@"Failed to connect to %@\n\nPlease check that the receiver is on the same network."), receiver.name]];
+    [alert addButtonWithTitle:L(@"OK")];
     [alert setAlertStyle:NSAlertStyleWarning];
     [alert runModal];
     return;
@@ -3493,9 +3516,9 @@ end:
     http_client_disconnect(client);
     http_client_destroy(client);
     NSAlert *alert = [[NSAlert alloc] init];
-    [alert setMessageText:@"Connection Error"];
-    [alert setInformativeText:[NSString stringWithFormat:@"Failed to get information from %@", receiver.name]];
-    [alert addButtonWithTitle:@"OK"];
+    [alert setMessageText:L(@"Connection Error")];
+    [alert setInformativeText:[NSString stringWithFormat:L(@"Failed to get information from %@"), receiver.name]];
+    [alert addButtonWithTitle:L(@"OK")];
     [alert setAlertStyle:NSAlertStyleWarning];
     [alert runModal];
     return;
@@ -3554,9 +3577,9 @@ static void sender_state_callback(sender_state_t state, const char *error, void 
         NSLog(@"AirPlay sender: Error - %s", error ? error : "Unknown error");
         if (error) {
           NSAlert *alert = [[NSAlert alloc] init];
-          [alert setMessageText:@"AirPlay Mirroring Error"];
-          [alert setInformativeText:[NSString stringWithUTF8String:error]];
-          [alert addButtonWithTitle:@"OK"];
+          [alert setMessageText:L(@"AirPlay Mirroring Error")];
+          [alert setInformativeText:L([NSString stringWithUTF8String:error])];
+          [alert addButtonWithTitle:L(@"OK")];
           [alert setAlertStyle:NSAlertStyleWarning];
           [alert runModal];
         }
@@ -3603,9 +3626,9 @@ static void sender_state_callback(sender_state_t state, const char *error, void 
       free(receivers);
     }
     NSAlert *alert = [[NSAlert alloc] init];
-    [alert setMessageText:@"Connection Error"];
-    [alert setInformativeText:[NSString stringWithFormat:@"Receiver %@ not found", receiver.name]];
-    [alert addButtonWithTitle:@"OK"];
+    [alert setMessageText:L(@"Connection Error")];
+    [alert setInformativeText:[NSString stringWithFormat:L(@"Receiver %@ not found"), receiver.name]];
+    [alert addButtonWithTitle:L(@"OK")];
     [alert setAlertStyle:NSAlertStyleWarning];
     [alert runModal];
     return;
@@ -3618,9 +3641,9 @@ static void sender_state_callback(sender_state_t state, const char *error, void 
       free(receivers);
     }
     NSAlert *alert = [[NSAlert alloc] init];
-    [alert setMessageText:@"Initialization Error"];
-    [alert setInformativeText:@"Failed to initialize AirPlay sender"];
-    [alert addButtonWithTitle:@"OK"];
+    [alert setMessageText:L(@"Initialization Error")];
+    [alert setInformativeText:L(@"Failed to initialize AirPlay sender")];
+    [alert addButtonWithTitle:L(@"OK")];
     [alert setAlertStyle:NSAlertStyleWarning];
     [alert runModal];
     return;
@@ -3684,9 +3707,9 @@ static void sender_state_callback(sender_state_t state, const char *error, void 
       sender_destroy(sender_obj);
       dispatch_async(dispatch_get_main_queue(), ^{
         NSAlert *alert = [[NSAlert alloc] init];
-        [alert setMessageText:@"Connection Error"];
-        [alert setInformativeText:[NSString stringWithFormat:@"Failed to connect to %@\n\nPlease check that the receiver is on the same network.", receiverToConnect.name]];
-        [alert addButtonWithTitle:@"OK"];
+        [alert setMessageText:L(@"Connection Error")];
+        [alert setInformativeText:[NSString stringWithFormat:L(@"Failed to connect to %@\n\nPlease check that the receiver is on the same network."), receiverToConnect.name]];
+        [alert addButtonWithTitle:L(@"OK")];
         [alert setAlertStyle:NSAlertStyleWarning];
         [alert runModal];
       });
@@ -3704,9 +3727,9 @@ static void sender_state_callback(sender_state_t state, const char *error, void 
         airplaySender = NULL;
         connectedSenderReceiver = nil;
         NSAlert *alert = [[NSAlert alloc] init];
-        [alert setMessageText:@"Mirroring Error"];
-        [alert setInformativeText:[NSString stringWithFormat:@"Failed to start mirroring to %@", receiverToConnect.name]];
-        [alert addButtonWithTitle:@"OK"];
+        [alert setMessageText:L(@"Mirroring Error")];
+        [alert setInformativeText:[NSString stringWithFormat:L(@"Failed to start mirroring to %@"), receiverToConnect.name]];
+        [alert addButtonWithTitle:L(@"OK")];
         [alert setAlertStyle:NSAlertStyleWarning];
         [alert runModal];
       });
@@ -3721,7 +3744,7 @@ static void sender_state_callback(sender_state_t state, const char *error, void 
       is_airplay_sending = true;
 
       // Update window title
-      [self setOwner:@"AirPlay Mirror" withTitle:[NSString stringWithFormat:@"Mirroring to %@", receiverToConnect.name]];
+      [self setOwner:L(@"AirPlay Mirror") withTitle:[NSString stringWithFormat:L(@"Mirroring to %@"), receiverToConnect.name]];
 
       // Initialize frame capture and video encoder from ImageView
       if (self->imageView && self->imageView.renderer) {

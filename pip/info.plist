@@ -14,9 +14,11 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleDisplayName</key>
+	<string>PIPmini</string>
 	<key>NSHighResolutionCapable</key>
 	<string>True</string>
 	<key>NSCameraUsageDescription</key>
-	<string>This app needs access to your camera to capture video</string>
+	<string>PIPmini needs access to your camera to capture video.</string>
 </dict>
 </plist>

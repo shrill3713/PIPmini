@@ -1,3 +1,4 @@
+#import "Localization.h"
 //
 //  preferences.m
 //  PiP
@@ -16,6 +17,7 @@ Preferences* global_pref = nil;
 
 typedef enum{
   OptionTypeNumber,
+  OptionTypeLanguage,
   OptionTypeSelect,
   OptionTypeCheckBox,
   OptionTypeTextInput,
@@ -26,6 +28,7 @@ typedef enum{
 
 static NSArray* getPrefsArray(void){
   NSMutableArray* prefs = [NSMutableArray arrayWithArray:@[
+    OPTION(uiLanguage, "UI language (restart required)", Language, [NSNull null], @0, [NSNull null]),
     OPTION(hidpi, "Use HiDPI mode", CheckBox, [NSNull null], @1, @"on supported displays"),
     OPTION(renderer, "Display Renderer", Select, (@[@"Metal", @"Opengl"]), [NSNumber numberWithInt:DisplayRendererTypeOpenGL], [NSNull null]),
     #ifndef NO_AIRPLAY
@@ -82,6 +85,7 @@ NSObject* getPrefOption(NSString* key){
 @implementation Preferences{
   NSViewController* nvc;
   NSArray* opts;
+  NSTableView* preferencesTable;
 }
 
 -(id)init{
@@ -93,9 +97,21 @@ NSObject* getPrefOption(NSString* key){
   self.delegate = self;
   self.level = NSFloatingWindowLevel;
   self.collectionBehavior = NSWindowCollectionBehaviorManaged | NSWindowCollectionBehaviorParticipatesInCycle;
-  [self setTitle:@"PiP Preferences"];
+  [self setTitle:[NSString stringWithFormat:L(@"%@ Preferences"), PiPAppName()]];
 
   opts = getPrefsArray();
+  // Keep the existing two-column Preferences table; size its columns for the
+  // translated labels instead of clipping them to the original English width.
+  CGFloat labelWidth = 180, valueWidth = 240;
+  NSDictionary *font = @{NSFontAttributeName: [NSFont systemFontOfSize:NSFont.systemFontSize]};
+  for (NSDictionary *option in opts) {
+    labelWidth = MAX(labelWidth, [L(option[@"text"]) sizeWithAttributes:font].width + 32);
+    if ([option[@"desc"] isKindOfClass:NSString.class]) {
+      valueWidth = MAX(valueWidth, [L(option[@"desc"]) sizeWithAttributes:font].width + 56);
+    }
+  }
+  CGFloat idealWidth = labelWidth + valueWidth + 20;
+  [self setContentSize:NSMakeSize(MIN(idealWidth, NSScreen.mainScreen.visibleFrame.size.width - 48), 300)];
 
   NSScrollView* scrollView = [[NSScrollView alloc] init];
   scrollView.hasHorizontalScroller = true;
@@ -116,21 +132,27 @@ NSObject* getPrefOption(NSString* key){
 //  [rootView addConstraints: [NSLayoutConstraint constraintsWithVisualFormat:@"V:|-(0)-[scrollView]-(0)-|" options:0 metrics:nil views:viewBindings]];
 
   NSTableView* tableView = [[NSTableView alloc] init];;
-  tableView.frame = rootView.bounds;
+  preferencesTable = tableView;
+  tableView.frame = NSMakeRect(0, 0, labelWidth + valueWidth, opts.count * 28);
+  tableView.rowHeight = 28;
   tableView.headerView.hidden = true;
   tableView.delegate = self;
   tableView.dataSource = self;
   tableView.headerView = nil;
   tableView.intercellSpacing = NSMakeSize(0,0);
-  tableView.translatesAutoresizingMaskIntoConstraints = NO;
+  tableView.translatesAutoresizingMaskIntoConstraints = YES;
   tableView.layer.borderWidth = 0;
 
 //  tableView.allowsColumnResizing = true;
 //  tableView.usesAutomaticRowHeights = YES;
-  tableView.columnAutoresizingStyle = NSTableViewUniformColumnAutoresizingStyle;
+  tableView.columnAutoresizingStyle = NSTableViewNoColumnAutoresizing;
 
-  [tableView addTableColumn:[[NSTableColumn alloc] initWithIdentifier:@"option"]];
-  [tableView addTableColumn:[[NSTableColumn alloc] initWithIdentifier:@"value"]];
+  NSTableColumn *labelColumn = [[NSTableColumn alloc] initWithIdentifier:@"option"];
+  labelColumn.width = labelWidth;
+  [tableView addTableColumn:labelColumn];
+  NSTableColumn *valueColumn = [[NSTableColumn alloc] initWithIdentifier:@"value"];
+  valueColumn.width = valueWidth;
+  [tableView addTableColumn:valueColumn];
 
   scrollView.documentView = tableView;
 
@@ -145,6 +167,14 @@ NSObject* getPrefOption(NSString* key){
   [self setFrameOrigin:point];
 
   return self;
+}
+
+- (void)focusLanguageSelector {
+  [self.contentView layoutSubtreeIfNeeded];
+  [preferencesTable scrollRowToVisible:0];
+  [preferencesTable scrollRectToVisible:[preferencesTable frameOfCellAtColumn:1 row:0]];
+  NSTableCellView *cell = [preferencesTable viewAtColumn:1 row:0 makeIfNecessary:YES];
+  [self makeFirstResponder:cell.subviews.firstObject];
 }
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)tableView{
@@ -165,10 +195,56 @@ NSObject* getPrefOption(NSString* key){
 }
 
 - (void)onSelect:(NSMenuItem*)sender{
-  NSArray* options =  getDefaultPrefs()[sender.identifier][@"options"];
-  long index = [options indexOfObject:sender.title];
-//  NSLog(@"onSelect: %@ -> %@(%ld)", sender.identifier, sender.title, index);
-  setPref(sender.identifier, [NSNumber numberWithLong:index]);
+  // Tags are stable upstream option indices; translated titles are display only.
+  setPref(sender.identifier, @(sender.tag));
+}
+
+- (void)restartForLanguageChange {
+  [NSUserDefaults.standardUserDefaults synchronize];
+  NSBundle *bundle = NSBundle.mainBundle;
+  BOOL isAppBundle = [bundle.bundleURL.pathExtension isEqualToString:@"app"];
+  NSString *destination = isAppBundle ? bundle.bundlePath : bundle.executablePath;
+
+  // A separate process waits for normal shutdown, including AirPlay cleanup,
+  // before reopening this exact build. Arguments are passed separately so app
+  // paths containing spaces or shell metacharacters are safe.
+  NSTask *helper = [[NSTask alloc] init];
+  helper.executableURL = [NSURL fileURLWithPath:@"/bin/sh"];
+  NSString *script = @"while /bin/kill -0 \"$1\" 2>/dev/null; do /bin/sleep 0.1; done; "
+     "if [ \"$3\" = app ]; then exec /usr/bin/open -n \"$2\"; else exec \"$2\"; fi";
+  helper.arguments = @[@"-c", script, @"pipmini-relaunch", [NSString stringWithFormat:@"%d", NSProcessInfo.processInfo.processIdentifier],
+    destination, isAppBundle ? @"app" : @"executable"];
+  helper.standardInput = NSFileHandle.fileHandleWithNullDevice;
+  helper.standardOutput = NSFileHandle.fileHandleWithNullDevice;
+  helper.standardError = NSFileHandle.fileHandleWithNullDevice;
+  NSError *error = nil;
+  if (![helper launchAndReturnError:&error]) {
+    NSAlert *alert = [[NSAlert alloc] init];
+    alert.messageText = [NSString stringWithFormat:L(@"Unable to restart %@"), PiPAppName()];
+    alert.informativeText = [NSString stringWithFormat:L(@"Please quit and reopen the app to apply the language change.\n\n%@"), error.localizedDescription ?: @""];
+    [alert addButtonWithTitle:L(@"OK")];
+    [alert runModal];
+    return;
+  }
+  [NSApp terminate:self];
+}
+
+- (void)onLanguageSelect:(NSPopUpButton *)sender {
+  NSString *code = sender.selectedItem.representedObject;
+  NSString *previous = [NSUserDefaults.standardUserDefaults stringForKey:PiPLanguagePreference] ?: @"system";
+  if ([code isEqualToString:previous]) return;
+  if ([code isEqualToString:@"system"]) {
+    [NSUserDefaults.standardUserDefaults removeObjectForKey:PiPLanguagePreference];
+  } else {
+    setPref(PiPLanguagePreference, code);
+  }
+
+  NSAlert *alert = [[NSAlert alloc] init];
+  alert.messageText = [NSString stringWithFormat:L(@"Restart %@?"), PiPAppName()];
+  alert.informativeText = L(@"Restart to apply the new language. Active previews and AirPlay sessions will close.");
+  [alert addButtonWithTitle:L(@"Restart Now")];
+  [[alert addButtonWithTitle:L(@"Later")] setKeyEquivalent:@"\e"];
+  if ([alert runModal] == NSAlertFirstButtonReturn) [self restartForLanguageChange];
 }
 
 - (nullable NSView *)tableView:(NSTableView *)tableView viewForTableColumn:(nullable NSTableColumn *)tableColumn row:(NSInteger)row{
@@ -181,7 +257,7 @@ NSObject* getPrefOption(NSString* key){
     NSTextField* text = [[NSTextField alloc] init];
     text.alignment = NSTextAlignmentRight;
     text.editable = false;
-    text.stringValue = pref[@"text"];
+    text.stringValue = L(pref[@"text"]);
     text.drawsBackground = false;
     text.bordered = false;
     text.translatesAutoresizingMaskIntoConstraints = false;
@@ -194,6 +270,24 @@ NSObject* getPrefOption(NSString* key){
     NSObject* value = getPref(key);
     if(!value) value = pref[@"value"];
     switch(type){
+      case OptionTypeLanguage: {
+        NSPopUpButton *button = [[NSPopUpButton alloc] init];
+        button.translatesAutoresizingMaskIntoConstraints = NO;
+        button.target = self;
+        button.action = @selector(onLanguageSelect:);
+        NSArray *codes = [@[@"system"] arrayByAddingObjectsFromArray:PiPLanguageCodes()];
+        NSArray *names = @[L(@"System Default"), @"English", @"简体中文", @"繁體中文", @"日本語", @"한국어", @"Русский"];
+        NSString *selected = [NSUserDefaults.standardUserDefaults stringForKey:PiPLanguagePreference] ?: @"system";
+        for (NSUInteger i = 0; i < codes.count; i++) {
+          [button addItemWithTitle:names[i]];
+          button.lastItem.representedObject = codes[i];
+          if ([codes[i] isEqualToString:selected]) [button selectItem:button.lastItem];
+        }
+        button.toolTip = L(@"Language changes apply after quitting and reopening PiP.");
+        [button setAccessibilityLabel:L(pref[@"text"])];
+        view = button;
+        break;
+      }
       case OptionTypeNumber:
         break;
       case OptionTypeSelect:{
@@ -203,20 +297,23 @@ NSObject* getPrefOption(NSString* key){
 
         NSArray* options = pref[@"options"];
         for(int i = 0; i < options.count; i++){
-          NSMenuItem* item = [[NSMenuItem alloc] initWithTitle:options[i] action:@selector(onSelect:) keyEquivalent:@""];
+          NSMenuItem* item = [[NSMenuItem alloc] initWithTitle:L(options[i]) action:@selector(onSelect:) keyEquivalent:@""];
           item.target = self;
           item.identifier = key;
+          item.tag = i;
           [button.menu addItem:item];
         }
         [button selectItem:[button.menu itemArray][[(NSNumber*)value intValue]]];
+        [button setAccessibilityLabel:L(pref[@"text"])];
         view = button;
         break;
       }
       case OptionTypeCheckBox:{
-        NSButton* checkBox = [NSButton checkboxWithTitle:pref[@"desc"] target:self action:@selector(onCheck:)];
+        NSButton* checkBox = [NSButton checkboxWithTitle:L(pref[@"desc"]) target:self action:@selector(onCheck:)];
         checkBox.translatesAutoresizingMaskIntoConstraints = false;
         checkBox.state = [(NSNumber*)value intValue] > 0 ? NSOnState : NSOffState;
         checkBox.identifier = key;
+        [checkBox setAccessibilityLabel:[NSString stringWithFormat:@"%@ — %@", L(pref[@"text"]), L(pref[@"desc"])]];
         view = checkBox;
         break;
       }

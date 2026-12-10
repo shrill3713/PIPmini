@@ -1,56 +1,37 @@
-# macOS Picture in Picture
+# PIPmini
 
-<a href="https://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/downloads/amitv87/PiP/total" alt="Total Downloads"></a>
-<a href="https://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/v/tag/amitv87/PiP" alt="App Version"></a>
-<a href=""><img src="https://img.shields.io/github/repo-size/amitv87/PiP" alt="Repo Size"></a>
-<a href="https://github.com/amitv87/PiP/stargazers"><img src="https://img.shields.io/github/stars/amitv87/PiP" alt="Repo Stars"></a>
+PIPmini is the multilingual fork of [amitv87/PiP](https://github.com/amitv87/PiP), based on upstream commit `5d48a2f`. It retains upstream window/display capture, camera previews, AirPlay sender/receiver, HLS streaming, cropping, resizing, opacity, native PiP, and other controls.
 
-Always on top window preview with AirPlay receiver support (if on macOS 12+, turn-off built-in AirPlay receiver from system preferences)
+The app is named **PIPmini** and uses bundle identifier **org.pipmini.app**. It has its own preferences and macOS permission entries, separate from the original **PiP** app.
 
-## Code Info
-* Nibless cocoa app
-* OpenGL/Metal renderer with HiDPI support
-* CoreGraphics based capturer (looking for alternative)
-* No third party dependency
-* Uses private framework for native pip support
-* AirPlay backend from https://github.com/FDH2/UxPlay and https://github.com/KqSMea8/AirplayServer
+## Choose a language
 
-## Features
-* Clone any visibile window
-* Clone multiple active display
-* Camera preview
-* HLS streaming
-* Airplay sender (unstable)
-* Crop the preview
-* Auto and manual resize preserving the aspect ratio
-* Multiple window preview from same process, ```cmd+n``` to open and ```cmd+w``` to close
-* Pinch to zoom
-* Native picture in picture support ```cmd+p```
-* Transparency/opacity control (slider in right click menu)
-* Minimal modern UI
-* Upto 10 parallel airplay sessions (soft limit)
+Open **PIPmini → Language…** in the macOS menu bar. This opens Preferences, scrolls to the language selector, and focuses it. Choose System Default, English, Simplified Chinese, Traditional Chinese, Japanese, Korean, or Russian, then choose **Restart Now** in the prompt. **Later** saves the choice for the next launch. Restarting closes active previews and AirPlay sessions.
 
-## Installation
+The same selector is the first row of **PIPmini → Settings…** (Preferences on older macOS). The upstream PiP app does not include this selector; make sure the active app menu says **PIPmini**.
 
-### Manual download
-<a href="http://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/v/tag/amitv87/PiP?sort=date" alt="Latest Release"></a> <a href="http://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/downloads/amitv87/pip/latest/total" alt="Latest Release"></a>
+## Build
 
-### Download and install via Homebrew
-<a href="https://formulae.brew.sh/cask/amitv87-pip"><img src="https://img.shields.io/homebrew/cask/installs/dm/amitv87-pip" alt="Homebrew"></a>
-```
-brew install --cask amitv87-pip
-```
+With Xcode selected as the command-line developer tools:
 
-### Build from source and run
-```
-# checkout code
-git clone https://github.com/amitv87/PiP.git
-cd pip
-
-# build using xcode
+```sh
 xcodebuild -alltargets
-open build/Release/PiP.app
-
-# or simply
-./run.sh
+open build/Release/PIPmini.app
 ```
+
+The project retains upstream's macOS 11 deployment target. On newer Xcode versions that reject it, use the command-line override documented in [docs/LOCALIZATION.md](docs/LOCALIZATION.md). Intel and Apple Silicon builds are supported. `run.sh` and CMake retain upstream's command-line build behavior; the no-CMake fallback builds without AirPlay, as upstream does.
+
+Screen Recording and camera access must be granted to **PIPmini** when needed. Grants for the original PiP app belong to that app. AirPlay/HLS behavior and upstream's experimental sender status remain unchanged. Private macOS APIs inherited from upstream may be affected by OS updates.
+
+`package.sh` retains upstream's DMG packaging workflow and targets `PIPmini.app`. Use this fork's build or release artifacts to obtain PIPmini; upstream's downloads and Homebrew cask install PiP.
+
+## Localization and tests
+
+See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) for resources, validation results, and remaining hardware checks.
+
+```sh
+./scripts/test-localization.sh
+./scripts/test-upstream-ui.sh
+```
+
+The upstream MIT license and original copyright notices are retained.
