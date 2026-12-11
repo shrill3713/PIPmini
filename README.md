@@ -1,37 +1,243 @@
+<details lang="en" name="readme-languages" open>
+<summary>English</summary>
+
 # PIPmini
 
-PIPmini is the multilingual fork of [amitv87/PiP](https://github.com/amitv87/PiP), based on upstream commit `5d48a2f`. It retains upstream window/display capture, camera previews, AirPlay sender/receiver, HLS streaming, cropping, resizing, opacity, native PiP, and other controls.
+Always-on-top window preview with AirPlay receiver support and a multilingual UI. On macOS 12 or later, turn off the built-in AirPlay Receiver in System Preferences or System Settings before using PIPmini’s receiver.
 
-The app is named **PIPmini** and uses bundle identifier **org.pipmini.app**. It has its own preferences and macOS permission entries, separate from the original **PiP** app.
+Forked from [amitv87/PiP](https://github.com/amitv87/PiP). This fork adds additional UI languages.
 
-## Choose a language
+## Get started
 
-Open **PIPmini → Language…** in the macOS menu bar. This opens Preferences, scrolls to the language selector, and focuses it. Choose System Default, English, Simplified Chinese, Traditional Chinese, Japanese, Korean, or Russian, then choose **Restart Now** in the prompt. **Later** saves the choice for the next launch. Restarting closes active previews and AirPlay sessions.
+1. Open PIPmini.
+2. Right-click the preview → **Display** → select a display.
+3. Grant **Screen Recording** permission to PIPmini when prompted.
+4. Resize the preview to suit your workspace.
 
-The same selector is the first row of **PIPmini → Settings…** (Preferences on older macOS). The upstream PiP app does not include this selector; make sure the active app menu says **PIPmini**.
+## Language
 
-## Build
+Choose **PIPmini → Language…** in the macOS menu bar. Select System Default, English, 简体中文, 繁體中文, 日本語, 한국어, or Русский, then choose **Restart Now** or **Later**. System Default follows your macOS language preferences, with English fallback. Later applies your choice on the next launch. Restarting closes active previews and AirPlay sessions.
 
-With Xcode selected as the command-line developer tools:
+## Downloads and help
 
-```sh
+[Releases](https://github.com/shrill3713/PIPmini/releases) · [Current-build release preview](docs/RELEASE-PREVIEW.md) · [Build instructions](docs/BUILD.md) · [Localization and verification](docs/LOCALIZATION.md)
+
+The current packaged build requires **macOS 12.3 or later** and supports **Intel and Apple Silicon**. Use this fork’s artifacts to obtain PIPmini; the original project’s downloads install PiP.
+
+The original MIT license and copyright notices are retained.
+
+</details>
+
+<details lang="zh-Hans" name="readme-languages">
+<summary>简体中文</summary>
+
+# PIPmini
+
+支持 AirPlay 接收和多语言界面的置顶窗口预览应用。在 macOS 12 或更高版本上，使用 PIPmini 的接收功能前，请先在“系统偏好设置”或“系统设置”中关闭系统内置的 AirPlay 接收器。
+
+本项目是 [amitv87/PiP](https://github.com/amitv87/PiP) 的分支，新增了界面语言支持。
+
+## 开始使用
+
+1. 打开 PIPmini。
+2. 右键点击预览窗口 → **显示器** → 选择显示器。
+3. 出现提示时，授予 PIPmini **屏幕录制**权限。
+4. 根据需要调整预览窗口大小。
+
+## 语言
+
+在 macOS 菜单栏中选择 **PIPmini → 语言…**。选择跟随系统、English、简体中文、繁體中文、日本語、한국어 或 Русский，然后选择“立即重启”或“稍后”。跟随系统会使用 macOS 的语言偏好设置，不支持的语言回退到英语。选择“稍后”会在下次启动时应用。重启会关闭当前预览和 AirPlay 会话。
+
+## 下载与帮助
+
+[发行版本](https://github.com/shrill3713/PIPmini/releases) · [当前构建的发行预览](docs/RELEASE-PREVIEW.md) · [构建说明（英文）](docs/BUILD.md) · [本地化与验证（英文）](docs/LOCALIZATION.md)
+
+当前打包版本需要 **macOS 12.3 或更高版本**，支持 **Intel 和 Apple Silicon**。请使用本分支的下载文件获取 PIPmini；原项目的下载文件安装的是 PiP。
+
+保留原项目的 MIT 许可证和版权声明。
+
+</details>
+
+<details lang="zh-Hant" name="readme-languages">
+<summary>繁體中文</summary>
+
+# PIPmini
+
+支援 AirPlay 接收和多語言介面的置頂視窗預覽應用程式。在 macOS 12 或更新版本上，使用 PIPmini 的接收功能前，請先在「系統偏好設定」或「系統設定」中關閉系統內建的 AirPlay 接收器。
+
+本專案是 [amitv87/PiP](https://github.com/amitv87/PiP) 的分支，新增了介面語言支援。
+
+## 開始使用
+
+1. 開啟 PIPmini。
+2. 在預覽視窗按右鍵 → **顯示器** → 選擇顯示器。
+3. 出現提示時，授予 PIPmini **螢幕錄製**權限。
+4. 依需要調整預覽視窗大小。
+
+## 語言
+
+在 macOS 選單列選擇 **PIPmini → 語言…**。選擇跟隨系統、English、简体中文、繁體中文、日本語、한국어 或 Русский，再選擇「立即重新啟動」或「稍後」。跟隨系統會使用 macOS 的語言偏好設定，不支援的語言會回退至英語。選擇「稍後」會在下次啟動時套用。重新啟動會關閉目前的預覽和 AirPlay 工作階段。
+
+## 下載與說明
+
+[發行版本](https://github.com/shrill3713/PIPmini/releases) · [目前組建的發行預覽](docs/RELEASE-PREVIEW.md) · [建置說明（英文）](docs/BUILD.md) · [在地化與驗證（英文）](docs/LOCALIZATION.md)
+
+目前封裝版本需要 **macOS 12.3 或更新版本**，支援 **Intel 與 Apple Silicon**。請使用本分支的下載檔案取得 PIPmini；原專案的下載檔案安裝的是 PiP。
+
+保留原專案的 MIT 授權條款和著作權聲明。
+
+</details>
+
+<details lang="ja" name="readme-languages">
+<summary>日本語</summary>
+
+# PIPmini
+
+AirPlay 受信と多言語 UI に対応した、最前面表示のウィンドウプレビューアプリです。macOS 12 以降では、PIPmini の受信機能を使う前に「システム環境設定」または「システム設定」で内蔵の AirPlay レシーバーをオフにしてください。
+
+[amitv87/PiP](https://github.com/amitv87/PiP) のフォークです。このフォークでは UI の対応言語を追加しています。
+
+## 使い始める
+
+1. PIPmini を開きます。
+2. プレビューを右クリック → **ディスプレイ** → 表示するディスプレイを選択します。
+3. 確認を求められたら、PIPmini に**画面収録**の権限を許可します。
+4. 作業環境に合わせてプレビューのサイズを変更します。
+
+## 言語
+
+macOS のメニューバーで **PIPmini → 言語…** を選びます。システムのデフォルト、English、简体中文、繁體中文、日本語、한국어、Русский から選び、「今すぐ再起動」または「後で」を選択します。システムのデフォルトは macOS の言語設定に従い、非対応の言語では英語を使用します。「後で」を選ぶと次回起動時に反映されます。再起動すると現在のプレビューと AirPlay セッションは終了します。
+
+## ダウンロードとヘルプ
+
+[リリース](https://github.com/shrill3713/PIPmini/releases) · [現在のビルドのリリースプレビュー](docs/RELEASE-PREVIEW.md) · [ビルド手順（英語）](docs/BUILD.md) · [翻訳と検証（英語）](docs/LOCALIZATION.md)
+
+現在の配布ビルドは **macOS 12.3 以降**で動作し、**Intel と Apple Silicon** に対応しています。PIPmini はこのフォークの配布ファイルを使用してください。元のプロジェクトの配布ファイルは PiP をインストールします。
+
+元の MIT ライセンスと著作権表示を保持しています。
+
+</details>
+
+<details lang="ko" name="readme-languages">
+<summary>한국어</summary>
+
+# PIPmini
+
+AirPlay 수신과 다국어 UI를 지원하는 항상 위에 표시되는 창 미리 보기 앱입니다. macOS 12 이상에서는 PIPmini의 수신 기능을 사용하기 전에 시스템 환경설정 또는 시스템 설정에서 내장 AirPlay 수신기를 끄세요.
+
+[amitv87/PiP](https://github.com/amitv87/PiP)를 포크한 프로젝트입니다. 이 포크는 UI 지원 언어를 추가합니다.
+
+## 시작하기
+
+1. PIPmini를 여세요.
+2. 미리 보기를 오른쪽 클릭 → **디스플레이** → 디스플레이를 선택하세요.
+3. 메시지가 나타나면 PIPmini에 **화면 기록** 권한을 허용하세요.
+4. 작업 환경에 맞게 미리 보기 크기를 조절하세요.
+
+## 언어
+
+macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스템 기본값, English, 简体中文, 繁體中文, 日本語, 한국어 또는 Русский를 선택한 뒤 “지금 재시작” 또는 “나중에”를 선택하세요. 시스템 기본값은 macOS 언어 설정을 따르며 지원하지 않는 언어는 영어로 표시합니다. “나중에”를 선택하면 다음 실행 시 적용됩니다. 재시작하면 현재 미리 보기와 AirPlay 세션이 종료됩니다.
+
+## 다운로드 및 도움말
+
+[릴리스](https://github.com/shrill3713/PIPmini/releases) · [현재 빌드 릴리스 미리 보기](docs/RELEASE-PREVIEW.md) · [빌드 안내 (영어)](docs/BUILD.md) · [현지화 및 검증 (영어)](docs/LOCALIZATION.md)
+
+현재 배포 빌드는 **macOS 12.3 이상**이 필요하며 **Intel 및 Apple Silicon**을 지원합니다. PIPmini를 받으려면 이 포크의 배포 파일을 사용하세요. 원본 프로젝트의 다운로드는 PiP를 설치합니다.
+
+원본 MIT 라이선스와 저작권 표시를 유지합니다.
+
+</details>
+
+<details lang="ru" name="readme-languages">
+<summary>Русский</summary>
+
+# PIPmini
+
+Предпросмотр окон поверх остальных с поддержкой приёма AirPlay и многоязычным интерфейсом. В macOS 12 и новее перед использованием приёмника PIPmini отключите встроенный приёмник AirPlay в системных настройках.
+
+Форк [amitv87/PiP](https://github.com/amitv87/PiP). Этот форк добавляет языки интерфейса.
+
+## Начало работы
+
+1. Откройте PIPmini.
+2. Нажмите правой кнопкой на предпросмотре → **Дисплей** → выберите дисплей.
+3. При запросе разрешите PIPmini **запись экрана**.
+4. Настройте размер окна предпросмотра.
+
+## Язык
+
+В строке меню macOS выберите **PIPmini → Язык…**. Выберите системный язык, English, 简体中文, 繁體中文, 日本語, 한국어 или Русский, затем «Перезапустить сейчас» или «Позже». Системный язык следует настройкам macOS; для неподдерживаемых языков используется английский. При выборе «Позже» язык изменится при следующем запуске. Перезапуск закрывает текущие окна предпросмотра и сеансы AirPlay.
+
+## Загрузки и справка
+
+[Релизы](https://github.com/shrill3713/PIPmini/releases) · [Предпросмотр релиза текущей сборки](docs/RELEASE-PREVIEW.md) · [Сборка (на английском)](docs/BUILD.md) · [Локализация и проверка (на английском)](docs/LOCALIZATION.md)
+
+Текущая сборка требует **macOS 12.3 или новее** и поддерживает **Intel и Apple Silicon**. Используйте файлы этого форка для установки PIPmini; загрузки исходного проекта устанавливают PiP.
+
+Исходная лицензия MIT и уведомления об авторских правах сохранены.
+
+</details>
+
+<details>
+<summary>Original project README</summary>
+
+Preserved from [amitv87/PiP at `5d48a2f`](https://github.com/amitv87/PiP/tree/5d48a2f). Downloads and Homebrew instructions below install the original **PiP**, not PIPmini.
+
+# macOS Picture in Picture
+
+<a href="https://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/downloads/amitv87/PiP/total" alt="Total Downloads"></a>
+<a href="https://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/v/tag/amitv87/PiP" alt="App Version"></a>
+<a href=""><img src="https://img.shields.io/github/repo-size/amitv87/PiP" alt="Repo Size"></a>
+<a href="https://github.com/amitv87/PiP/stargazers"><img src="https://img.shields.io/github/stars/amitv87/PiP" alt="Repo Stars"></a>
+
+Always on top window preview with AirPlay receiver support (if on macOS 12+, turn-off built-in AirPlay receiver from system preferences)
+
+## Code Info
+* Nibless cocoa app
+* OpenGL/Metal renderer with HiDPI support
+* CoreGraphics based capturer (looking for alternative)
+* No third party dependency
+* Uses private framework for native pip support
+* AirPlay backend from https://github.com/FDH2/UxPlay and https://github.com/KqSMea8/AirplayServer
+
+## Features
+* Clone any visibile window
+* Clone multiple active display
+* Camera preview
+* HLS streaming
+* Airplay sender (unstable)
+* Crop the preview
+* Auto and manual resize preserving the aspect ratio
+* Multiple window preview from same process, ```cmd+n``` to open and ```cmd+w``` to close
+* Pinch to zoom
+* Native picture in picture support ```cmd+p```
+* Transparency/opacity control (slider in right click menu)
+* Minimal modern UI
+* Upto 10 parallel airplay sessions (soft limit)
+
+## Installation
+
+### Manual download
+<a href="http://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/v/tag/amitv87/PiP?sort=date" alt="Latest Release"></a> <a href="http://github.com/amitv87/PiP/releases/latest"><img src="https://img.shields.io/github/downloads/amitv87/pip/latest/total" alt="Latest Release"></a>
+
+### Download and install via Homebrew
+<a href="https://formulae.brew.sh/cask/amitv87-pip"><img src="https://img.shields.io/homebrew/cask/installs/dm/amitv87-pip" alt="Homebrew"></a>
+```
+brew install --cask amitv87-pip
+```
+
+### Build from source and run
+```
+# checkout code
+git clone https://github.com/amitv87/PiP.git
+cd pip
+
+# build using xcode
 xcodebuild -alltargets
-open build/Release/PIPmini.app
+open build/Release/PiP.app
+
+# or simply
+./run.sh
 ```
 
-The project retains upstream's macOS 11 deployment target. On newer Xcode versions that reject it, use the command-line override documented in [docs/LOCALIZATION.md](docs/LOCALIZATION.md). Intel and Apple Silicon builds are supported. `run.sh` and CMake retain upstream's command-line build behavior; the no-CMake fallback builds without AirPlay, as upstream does.
-
-Screen Recording and camera access must be granted to **PIPmini** when needed. Grants for the original PiP app belong to that app. AirPlay/HLS behavior and upstream's experimental sender status remain unchanged. Private macOS APIs inherited from upstream may be affected by OS updates.
-
-`package.sh` retains upstream's DMG packaging workflow and targets `PIPmini.app`. Use this fork's build or release artifacts to obtain PIPmini; upstream's downloads and Homebrew cask install PiP.
-
-## Localization and tests
-
-See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) for resources, validation results, and remaining hardware checks.
-
-```sh
-./scripts/test-localization.sh
-./scripts/test-upstream-ui.sh
-```
-
-The upstream MIT license and original copyright notices are retained.
+</details>

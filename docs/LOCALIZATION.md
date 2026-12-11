@@ -1,6 +1,6 @@
 # PIPmini UI localization
 
-This fork starts at upstream `5d48a2f271abe0041a12783221b1369d8e8b751d` and adds UI localization only. The app now uses the distinct name PIPmini and bundle identifier org.pipmini.app, with independent preferences and macOS permission entries. Version, macOS minimum, capture/permission flow, AirPlay, HLS, and camera discovery retain upstream behavior; packaging targets the renamed app. There is no network restriction, new updater, or camera filter.
+This fork starts at upstream `5d48a2f271abe0041a12783221b1369d8e8b751d` and adds UI localization only. The app now uses the distinct name PIPmini and bundle identifier org.pipmini.app, with independent preferences and macOS permission entries. The release version is 3.1 (upstream was 3.01). The macOS minimum, capture/permission flow, AirPlay, HLS, and camera discovery retain upstream behavior; packaging targets the renamed app. There is no network restriction, new updater, or camera filter.
 
 ## Language selection
 
