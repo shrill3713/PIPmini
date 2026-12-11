@@ -1,6 +1,8 @@
 <details lang="en" name="readme-languages" open>
 <summary>English</summary>
 
+<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+
 # PIPmini
 
 Always-on-top window preview with AirPlay receiver support and a multilingual UI. On macOS 12 or later, turn off the built-in AirPlay Receiver in System Preferences or System Settings before using PIPmini’s receiver.
@@ -30,6 +32,8 @@ The original MIT license and copyright notices are retained.
 
 <details lang="zh-Hans" name="readme-languages">
 <summary>简体中文</summary>
+
+<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
@@ -61,6 +65,8 @@ The original MIT license and copyright notices are retained.
 <details lang="zh-Hant" name="readme-languages">
 <summary>繁體中文</summary>
 
+<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+
 # PIPmini
 
 支援 AirPlay 接收和多語言介面的置頂視窗預覽應用程式。在 macOS 12 或更新版本上，使用 PIPmini 的接收功能前，請先在「系統偏好設定」或「系統設定」中關閉系統內建的 AirPlay 接收器。
@@ -90,6 +96,8 @@ The original MIT license and copyright notices are retained.
 
 <details lang="ja" name="readme-languages">
 <summary>日本語</summary>
+
+<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
@@ -121,6 +129,8 @@ macOS のメニューバーで **PIPmini → 言語…** を選びます。シ�
 <details lang="ko" name="readme-languages">
 <summary>한국어</summary>
 
+<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+
 # PIPmini
 
 AirPlay 수신과 다국어 UI를 지원하는 항상 위에 표시되는 창 미리 보기 앱입니다. macOS 12 이상에서는 PIPmini의 수신 기능을 사용하기 전에 시스템 환경설정 또는 시스템 설정에서 내장 AirPlay 수신기를 끄세요.
@@ -150,6 +160,8 @@ macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스�
 
 <details lang="ru" name="readme-languages">
 <summary>Русский</summary>
+
+<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
