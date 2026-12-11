@@ -1,7 +1,7 @@
 <details lang="en" name="readme-languages" open>
 <summary>English</summary>
 
-<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+<img src="img/pip-readme.svg" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
@@ -33,7 +33,7 @@ The original MIT license and copyright notices are retained.
 <details lang="zh-Hans" name="readme-languages">
 <summary>简体中文</summary>
 
-<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+<img src="img/pip-readme.svg" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
@@ -65,7 +65,7 @@ The original MIT license and copyright notices are retained.
 <details lang="zh-Hant" name="readme-languages">
 <summary>繁體中文</summary>
 
-<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+<img src="img/pip-readme.svg" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
@@ -97,7 +97,7 @@ The original MIT license and copyright notices are retained.
 <details lang="ja" name="readme-languages">
 <summary>日本語</summary>
 
-<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+<img src="img/pip-readme.svg" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
@@ -129,7 +129,7 @@ macOS のメニューバーで **PIPmini → 言語…** を選びます。シ�
 <details lang="ko" name="readme-languages">
 <summary>한국어</summary>
 
-<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+<img src="img/pip-readme.svg" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
@@ -161,7 +161,7 @@ macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스�
 <details lang="ru" name="readme-languages">
 <summary>Русский</summary>
 
-<img src="pip/Media.xcassets/AppIcon.appiconset/pip_512p.png" alt="PIPmini app icon" width="96" height="96">
+<img src="img/pip-readme.svg" alt="PIPmini app icon" width="96" height="96">
 
 # PIPmini
 
