@@ -26,6 +26,8 @@ Choose **PIPmini → Language…** in the macOS menu bar. Select System Default,
 
 [Release 3.2](https://github.com/shrill3713/PIPmini/releases/tag/v3.2) · [3.2 release notes](docs/release-notes/3.2/RELEASE-NOTES.md) · [Build instructions](docs/BUILD.md) · [Localization and verification](docs/LOCALIZATION.md)
 
+New macOS builds are supplied only as DMGs.
+
 The current packaged build requires **macOS 12.3 or later** and supports **Intel and Apple Silicon**. Use this fork’s artifacts to obtain PIPmini; the original project’s downloads install PiP.
 
 The original MIT license and copyright notices are retained.
@@ -59,6 +61,8 @@ The original MIT license and copyright notices are retained.
 ## 下载与帮助
 
 [3.2 发行版](https://github.com/shrill3713/PIPmini/releases/tag/v3.2) · [3.2 发行说明](docs/release-notes/3.2/RELEASE-NOTES.md) · [构建说明（英文）](docs/BUILD.md) · [本地化与验证（英文）](docs/LOCALIZATION.md)
+
+新版 macOS 应用仅以 DMG 格式提供。
 
 当前打包版本需要 **macOS 12.3 或更高版本**，支持 **Intel 和 Apple Silicon**。请使用本分支的下载文件获取 PIPmini；原项目的下载文件安装的是 PiP。
 
@@ -94,6 +98,8 @@ The original MIT license and copyright notices are retained.
 
 [3.2 發行版](https://github.com/shrill3713/PIPmini/releases/tag/v3.2) · [3.2 發行說明](docs/release-notes/3.2/RELEASE-NOTES.md) · [建置說明（英文）](docs/BUILD.md) · [在地化與驗證（英文）](docs/LOCALIZATION.md)
 
+新版 macOS 應用程式僅以 DMG 格式提供。
+
 目前封裝版本需要 **macOS 12.3 或更新版本**，支援 **Intel 與 Apple Silicon**。請使用本分支的下載檔案取得 PIPmini；原專案的下載檔案安裝的是 PiP。
 
 保留原專案的 MIT 授權條款和著作權聲明。
@@ -127,6 +133,8 @@ macOS のメニューバーで **PIPmini → 言語…** を選びます。シ�
 ## ダウンロードとヘルプ
 
 [リリース 3.2](https://github.com/shrill3713/PIPmini/releases/tag/v3.2) · [3.2 リリースノート](docs/release-notes/3.2/RELEASE-NOTES.md) · [ビルド手順（英語）](docs/BUILD.md) · [翻訳と検証（英語）](docs/LOCALIZATION.md)
+
+新しい macOS ビルドは DMG 形式のみで配布します。
 
 現在の配布ビルドは **macOS 12.3 以降**で動作し、**Intel と Apple Silicon** に対応しています。PIPmini はこのフォークの配布ファイルを使用してください。元のプロジェクトの配布ファイルは PiP をインストールします。
 
@@ -162,6 +170,8 @@ macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스�
 
 [3.2 릴리스](https://github.com/shrill3713/PIPmini/releases/tag/v3.2) · [3.2 릴리스 노트](docs/release-notes/3.2/RELEASE-NOTES.md) · [빌드 안내 (영어)](docs/BUILD.md) · [현지화 및 검증 (영어)](docs/LOCALIZATION.md)
 
+새 macOS 빌드는 DMG 형식으로만 배포합니다.
+
 현재 배포 빌드는 **macOS 12.3 이상**이 필요하며 **Intel 및 Apple Silicon**을 지원합니다. PIPmini를 받으려면 이 포크의 배포 파일을 사용하세요. 원본 프로젝트의 다운로드는 PiP를 설치합니다.
 
 원본 MIT 라이선스와 저작권 표시를 유지합니다.
@@ -195,6 +205,8 @@ macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스�
 ## Загрузки и справка
 
 [Релиз 3.2](https://github.com/shrill3713/PIPmini/releases/tag/v3.2) · [Примечания к выпуску 3.2](docs/release-notes/3.2/RELEASE-NOTES.md) · [Сборка (на английском)](docs/BUILD.md) · [Локализация и проверка (на английском)](docs/LOCALIZATION.md)
+
+Новые сборки для macOS распространяются только в формате DMG.
 
 Текущая сборка требует **macOS 12.3 или новее** и поддерживает **Intel и Apple Silicon**. Используйте файлы этого форка для установки PIPmini; загрузки исходного проекта устанавливают PiP.
 

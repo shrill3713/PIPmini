@@ -722,6 +722,7 @@
 				552115801FDD120F00F90350 /* Sources */,
 				552115811FDD120F00F90350 /* Frameworks */,
 				552115821FDD120F00F90350 /* Resources */,
+				2F568B47174941D1A2B0C003 /* Check macOS build privacy */,
 			);
 			buildRules = (
 			);
@@ -804,6 +805,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+        2F568B47174941D1A2B0C003 /* Check macOS build privacy */ = {
+            isa = PBXShellScriptBuildPhase;
+            alwaysOutOfDate = 1;
+            buildActionMask = 2147483647;
+            files = ();
+            inputPaths = ("$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)");
+            name = "Check macOS build privacy";
+            outputPaths = ();
+            runOnlyForDeploymentPostprocessing = 0;
+            shellPath = /bin/sh;
+            shellScript = "set -eu\n/usr/bin/python3 \"$SRCROOT/scripts/macos_privacy.py\" \"$TARGET_BUILD_DIR/$WRAPPER_NAME\" --xcode-payload --build-path \"$SRCROOT\" --build-path \"$BUILD_DIR\"\n";
+        };
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		552115801FDD120F00F90350 /* Sources */ = {
@@ -915,6 +931,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_CFLAGS = "$(inherited) \"-ffile-prefix-map=$(SRCROOT)=.\"";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -943,6 +961,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				OTHER_CFLAGS = "$(inherited) \"-ffile-prefix-map=$(SRCROOT)=.\"";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -1030,6 +1051,8 @@
 				CODE_SIGN_IDENTITY = "-";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_CODE_COVERAGE = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -1087,6 +1110,8 @@
 				CODE_SIGN_IDENTITY = "-";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_CODE_COVERAGE = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
