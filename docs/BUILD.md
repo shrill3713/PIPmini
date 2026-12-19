@@ -15,13 +15,15 @@ The project retains upstream's macOS 11 deployment target. On newer Xcode versio
 
 Screen Recording and camera access must be granted to **PIPmini** when needed. Grants for the original PiP app belong to that app. AirPlay/HLS behavior and upstream's experimental sender status remain unchanged. Private macOS APIs inherited from upstream may be affected by OS updates.
 
-`bash package.sh` builds and verifies a universal macOS 12.3+ DMG in `build/` using Xcode and macOS tools. Use this fork's build or release artifacts to obtain PIPmini. Upstream's downloads and Homebrew cask install PiP.
+`bash package.sh` builds and verifies a universal macOS 12.3+ DMG in `build/` using Xcode and macOS tools. The DMG is the sole installer for new macOS releases, previews, and test downloads. GitHub's automatic source archives are separate from the installer. Upstream's downloads and Homebrew cask install PiP.
 
 ## macOS build privacy policy
 
-All macOS builds, including Debug and Release, must exclude developer-identifying information and build-machine paths. Apply this to the app, nested code, DMG and ZIP contents, bundled files, metadata, debug information, and app diagnostics. Exclude personal signing identities, developer account and team identifiers, build-machine usernames, and absolute source, Xcode project, or build output paths. Keep build provenance and symbols in private records outside the app and packages.
+All macOS builds, including Debug and Release, must exclude developer-identifying information and build-machine paths. Apply this to the app, nested code, DMG contents, bundled files, metadata, debug information, and app diagnostics. Exclude personal signing identities, developer account and team identifiers, build-machine usernames, and absolute source, Xcode project, or build output paths. Keep build provenance and symbols in private records outside the app and DMG.
 
-Use ad hoc signing by default for new downloads, including DMGs. The existing 3.1 ZIP uses ad hoc signing. Before publishing future packages, inspect the finished download for developer identity and build paths, then verify installation and first launch on a separate Mac using Apple's per-app **Open Anyway** flow where permitted. Confirm that Screen Recording and camera permissions work with the installed app.
+Use ad hoc signing for direct-download DMGs, the app, and any nested code. Before publishing, inspect the finished DMG for developer identity and build paths, then verify installation and first launch on a separate Mac using Apple's per-app **Open Anyway** flow where permitted. Confirm that Screen Recording and camera permissions work with the installed app.
+
+The Release app disables Xcode's automatic injection of base entitlements. The DMG verifier rejects `com.apple.security.get-task-allow` when enabled in any architecture of the packaged code.
 
 ## Localization and tests
 

@@ -16,7 +16,7 @@ Forked from [amitv87/PiP](https://github.com/amitv87/PiP). This fork adds additi
 3. Grant **Screen Recording** permission to PIPmini when prompted.
 4. Resize the preview to suit your workspace.
 
-**After an upgrade**, if display capture stops working, quit PIPmini. In **System Settings → Privacy & Security → Screen & System Audio Recording** (called **Screen Recording** on older macOS), select the old **PIPmini** entry and click **−** if available. Click **+**, add the new **PIPmini.app** from **Applications**, and enable its switch. Reopen PIPmini and select a display again. For camera preview, check the **Camera** pane separately and allow access when PIPmini requests it.
+**After an upgrade**, if display capture stops working, quit PIPmini. In **System Settings → Privacy & Security → Screen & System Audio Recording** (called **Screen Recording** on older macOS), select the old **PIPmini** entry and click **−** to remove it. Switching permission off and back on does not restore capture. Click **+**, add the new **PIPmini.app** from **Applications**, and enable its switch. Reopen PIPmini and select a display again. For camera preview, check the **Camera** pane separately and allow access when PIPmini requests it.
 
 ## Language
 
@@ -25,6 +25,8 @@ Choose **PIPmini → Language…** in the macOS menu bar. Select System Default,
 ## Downloads and help
 
 [Releases](https://github.com/shrill3713/PIPmini/releases) · [Release 3.1](https://github.com/shrill3713/PIPmini/releases/tag/v3.1) · [Build instructions](docs/BUILD.md) · [Localization and verification](docs/LOCALIZATION.md)
+
+New macOS builds are supplied only as DMGs.
 
 The current packaged build requires **macOS 12.3 or later** and supports **Intel and Apple Silicon**. Use this fork’s artifacts to obtain PIPmini; the original project’s downloads install PiP.
 
@@ -50,7 +52,7 @@ The original MIT license and copyright notices are retained.
 3. 出现提示时，授予 PIPmini **屏幕录制**权限。
 4. 根据需要调整预览窗口大小。
 
-**升级后**，如果显示器预览无法使用，请退出 PIPmini。打开**系统设置 → 隐私与安全性 → 屏幕与系统音频录制**（旧版 macOS 中称为**屏幕录制**），选中旧的 **PIPmini** 条目，如果有 **−** 按钮就将其移除。点击 **+**，从**应用程序**添加新版 **PIPmini.app**，并打开它的开关。重新打开 PIPmini，再次选择显示器。使用摄像头预览时，请单独检查**摄像头**设置，并在 PIPmini 请求时授予权限。
+**升级后**，如果显示器预览无法使用，请退出 PIPmini。打开**系统设置 → 隐私与安全性 → 屏幕与系统音频录制**（旧版 macOS 中称为**屏幕录制**），选中旧的 **PIPmini** 条目，点击 **−** 将其移除。仅关闭并重新打开权限开关无法恢复屏幕捕获。点击 **+**，从**应用程序**添加新版 **PIPmini.app**，并打开它的开关。重新打开 PIPmini，再次选择显示器。使用摄像头预览时，请单独检查**摄像头**设置，并在 PIPmini 请求时授予权限。
 
 ## 语言
 
@@ -59,6 +61,8 @@ The original MIT license and copyright notices are retained.
 ## 下载与帮助
 
 [发行版本](https://github.com/shrill3713/PIPmini/releases) · [3.1 发行版](https://github.com/shrill3713/PIPmini/releases/tag/v3.1) · [构建说明（英文）](docs/BUILD.md) · [本地化与验证（英文）](docs/LOCALIZATION.md)
+
+新版 macOS 应用仅以 DMG 格式提供。
 
 当前打包版本需要 **macOS 12.3 或更高版本**，支持 **Intel 和 Apple Silicon**。请使用本分支的下载文件获取 PIPmini；原项目的下载文件安装的是 PiP。
 
@@ -84,7 +88,7 @@ The original MIT license and copyright notices are retained.
 3. 出現提示時，授予 PIPmini **螢幕錄製**權限。
 4. 依需要調整預覽視窗大小。
 
-**升級後**，如果顯示器預覽無法使用，請結束 PIPmini。開啟**系統設定 → 隱私權與安全性 → 螢幕與系統音訊錄製**（舊版 macOS 稱為**螢幕錄製**），選取舊的 **PIPmini** 項目，如果有 **−** 按鈕就將它移除。按一下 **+**，從**應用程式**加入新版 **PIPmini.app**，並開啟它的切換開關。重新開啟 PIPmini，再選擇顯示器。使用相機預覽時，請另外檢查**相機**設定，並在 PIPmini 要求時授權。
+**升級後**，如果顯示器預覽無法使用，請結束 PIPmini。開啟**系統設定 → 隱私權與安全性 → 螢幕與系統音訊錄製**（舊版 macOS 稱為**螢幕錄製**），選取舊的 **PIPmini** 項目，按一下 **−** 將它移除。僅關閉再開啟權限開關無法恢復螢幕擷取。按一下 **+**，從**應用程式**加入新版 **PIPmini.app**，並開啟它的切換開關。重新開啟 PIPmini，再選擇顯示器。使用相機預覽時，請另外檢查**相機**設定，並在 PIPmini 要求時授權。
 
 ## 語言
 
@@ -93,6 +97,8 @@ The original MIT license and copyright notices are retained.
 ## 下載與說明
 
 [發行版本](https://github.com/shrill3713/PIPmini/releases) · [3.1 發行版](https://github.com/shrill3713/PIPmini/releases/tag/v3.1) · [建置說明（英文）](docs/BUILD.md) · [在地化與驗證（英文）](docs/LOCALIZATION.md)
+
+新版 macOS 應用程式僅以 DMG 格式提供。
 
 目前封裝版本需要 **macOS 12.3 或更新版本**，支援 **Intel 與 Apple Silicon**。請使用本分支的下載檔案取得 PIPmini；原專案的下載檔案安裝的是 PiP。
 
@@ -118,7 +124,7 @@ AirPlay 受信と多言語 UI に対応した、最前面表示のウィンド�
 3. 確認を求められたら、PIPmini に**画面収録**の権限を許可します。
 4. 作業環境に合わせてプレビューのサイズを変更します。
 
-**アップグレード後**にディスプレイのプレビューが映らない場合は、PIPmini を終了します。**システム設定 → プライバシーとセキュリティ → 画面とシステムオーディオ録音**（旧バージョンの macOS では**画面収録**）で、古い **PIPmini** を選択し、**−** が表示されていれば削除します。**+** をクリックし、**アプリケーション**にある新しい **PIPmini.app** を追加して、スイッチをオンにします。PIPmini を開き直してディスプレイを選び直します。カメラのプレビューを使う場合は、**カメラ**の設定も確認し、PIPmini が求めたときにアクセスを許可してください。
+**アップグレード後**にディスプレイのプレビューが映らない場合は、PIPmini を終了します。**システム設定 → プライバシーとセキュリティ → 画面とシステムオーディオ録音**（旧バージョンの macOS では**画面収録**）で、古い **PIPmini** を選択し、**−** をクリックして削除します。権限のスイッチをオフにしてからオンにするだけでは、画面収録は復旧しません。**+** をクリックし、**アプリケーション**にある新しい **PIPmini.app** を追加して、スイッチをオンにします。PIPmini を開き直してディスプレイを選び直します。カメラのプレビューを使う場合は、**カメラ**の設定も確認し、PIPmini が求めたときにアクセスを許可してください。
 
 ## 言語
 
@@ -127,6 +133,8 @@ macOS のメニューバーで **PIPmini → 言語…** を選びます。シ�
 ## ダウンロードとヘルプ
 
 [リリース](https://github.com/shrill3713/PIPmini/releases) · [リリース 3.1](https://github.com/shrill3713/PIPmini/releases/tag/v3.1) · [ビルド手順（英語）](docs/BUILD.md) · [翻訳と検証（英語）](docs/LOCALIZATION.md)
+
+新しい macOS ビルドは DMG 形式のみで配布します。
 
 現在の配布ビルドは **macOS 12.3 以降**で動作し、**Intel と Apple Silicon** に対応しています。PIPmini はこのフォークの配布ファイルを使用してください。元のプロジェクトの配布ファイルは PiP をインストールします。
 
@@ -152,7 +160,7 @@ AirPlay 수신과 다국어 UI를 지원하는 항상 위에 표시되는 창 �
 3. 메시지가 나타나면 PIPmini에 **화면 기록** 권한을 허용하세요.
 4. 작업 환경에 맞게 미리 보기 크기를 조절하세요.
 
-**업그레이드 후** 디스플레이 미리 보기가 작동하지 않으면 PIPmini를 종료하세요. **시스템 설정 → 개인정보 보호 및 보안 → 화면 및 시스템 오디오 녹음**(이전 macOS에서는 **화면 기록**)에서 이전 **PIPmini** 항목을 선택하고 **−** 버튼이 있으면 제거하세요. **+**를 클릭하여 **응용 프로그램**에 있는 새 **PIPmini.app**을 추가하고 스위치를 켜세요. PIPmini를 다시 열고 디스플레이를 선택하세요. 카메라 미리 보기를 사용하려면 **카메라** 설정을 별도로 확인하고 PIPmini가 요청할 때 접근을 허용하세요.
+**업그레이드 후** 디스플레이 미리 보기가 작동하지 않으면 PIPmini를 종료하세요. **시스템 설정 → 개인정보 보호 및 보안 → 화면 및 시스템 오디오 녹음**(이전 macOS에서는 **화면 기록**)에서 이전 **PIPmini** 항목을 선택하고 **−** 버튼을 눌러 제거하세요. 권한 스위치를 껐다 켜는 것만으로는 화면 캡처가 복구되지 않습니다. **+**를 클릭하여 **응용 프로그램**에 있는 새 **PIPmini.app**을 추가하고 스위치를 켜세요. PIPmini를 다시 열고 디스플레이를 선택하세요. 카메라 미리 보기를 사용하려면 **카메라** 설정을 별도로 확인하고 PIPmini가 요청할 때 접근을 허용하세요.
 
 ## 언어
 
@@ -161,6 +169,8 @@ macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스�
 ## 다운로드 및 도움말
 
 [릴리스](https://github.com/shrill3713/PIPmini/releases) · [3.1 릴리스](https://github.com/shrill3713/PIPmini/releases/tag/v3.1) · [빌드 안내 (영어)](docs/BUILD.md) · [현지화 및 검증 (영어)](docs/LOCALIZATION.md)
+
+새 macOS 빌드는 DMG 형식으로만 배포합니다.
 
 현재 배포 빌드는 **macOS 12.3 이상**이 필요하며 **Intel 및 Apple Silicon**을 지원합니다. PIPmini를 받으려면 이 포크의 배포 파일을 사용하세요. 원본 프로젝트의 다운로드는 PiP를 설치합니다.
 
@@ -186,7 +196,7 @@ macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스�
 3. При запросе разрешите PIPmini **запись экрана**.
 4. Настройте размер окна предпросмотра.
 
-**После обновления**, если предпросмотр дисплея перестал работать, завершите PIPmini. Откройте **Системные настройки → Конфиденциальность и безопасность → Запись экрана и системного аудио** (в старых версиях macOS — **Запись экрана**), выберите старую запись **PIPmini** и нажмите **−**, если кнопка доступна. Нажмите **+**, добавьте новое приложение **PIPmini.app** из папки **Программы** и включите его переключатель. Снова откройте PIPmini и выберите дисплей. Для предпросмотра с камеры отдельно проверьте раздел **Камера** и разрешите доступ по запросу PIPmini.
+**После обновления**, если предпросмотр дисплея перестал работать, завершите PIPmini. Откройте **Системные настройки → Конфиденциальность и безопасность → Запись экрана и системного аудио** (в старых версиях macOS — **Запись экрана**), выберите старую запись **PIPmini** и нажмите **−**, чтобы удалить её. Выключение и повторное включение разрешения не восстанавливает захват экрана. Нажмите **+**, добавьте новое приложение **PIPmini.app** из папки **Программы** и включите его переключатель. Снова откройте PIPmini и выберите дисплей. Для предпросмотра с камеры отдельно проверьте раздел **Камера** и разрешите доступ по запросу PIPmini.
 
 ## Язык
 
@@ -195,6 +205,8 @@ macOS 메뉴 막대에서 **PIPmini → 언어…**를 선택하세요. 시스�
 ## Загрузки и справка
 
 [Релизы](https://github.com/shrill3713/PIPmini/releases) · [Релиз 3.1](https://github.com/shrill3713/PIPmini/releases/tag/v3.1) · [Сборка (на английском)](docs/BUILD.md) · [Локализация и проверка (на английском)](docs/LOCALIZATION.md)
+
+Новые сборки для macOS распространяются только в формате DMG.
 
 Текущая сборка требует **macOS 12.3 или новее** и поддерживает **Intel и Apple Silicon**. Используйте файлы этого форка для установки PIPmini; загрузки исходного проекта устанавливают PiP.
 

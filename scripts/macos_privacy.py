@@ -57,7 +57,7 @@ def _codesign(*arguments):
     return subprocess.run(("codesign", *map(str, arguments)), check=True, capture_output=True)
 
 
-def check_signature(path, architecture=None):
+def check_signature(path, architecture=None, *, release=False):
     arguments = ("--arch", architecture) if architecture else ()
     details = _codesign("-dvv", *arguments, path).stderr.decode()
     lines = details.splitlines()
@@ -66,9 +66,12 @@ def check_signature(path, architecture=None):
         raise ValueError(f"Expected an ad hoc signature without an Apple team on {path.name}")
     if path.suffix.lower() == ".dmg":
         return
-    entitlements = _codesign("-d", "--entitlements", "-", "--xml", *arguments, path).stdout
-    if entitlements and IDENTITY_KEYS.intersection(plistlib.loads(entitlements)):
+    data = _codesign("-d", "--entitlements", "-", "--xml", *arguments, path).stdout
+    entitlements = plistlib.loads(data) if data else {}
+    if IDENTITY_KEYS.intersection(entitlements):
         raise ValueError(f"Developer account entitlements on {path.name}")
+    if release and entitlements.get("com.apple.security.get-task-allow"):
+        raise ValueError(f"Debugger entitlement on release code {path.name} ({architecture})")
 
 
 def is_macho(path):
@@ -80,7 +83,7 @@ def is_macho(path):
     return b"Mach-O" in subprocess.check_output(("file", "-b", path))
 
 
-def check_app(app, build_paths=()):
+def check_app(app, build_paths=(), *, release=False):
     subprocess.run(("codesign", "--verify", "--deep", "--strict", "--all-architectures", app), check=True)
     check_payload(app, build_paths)
     for file in app.rglob("*"):
@@ -88,7 +91,7 @@ def check_app(app, build_paths=()):
             continue
         architectures = subprocess.check_output(("lipo", "-archs", file), text=True).split()
         for architecture in architectures:
-            check_signature(file, architecture)
+            check_signature(file, architecture, release=release)
 
 
 def check_dmg_payload(image, build_paths=()):
@@ -114,7 +117,7 @@ def check_dmg(image, build_paths=()):
             if not apps:
                 raise ValueError("No app in the DMG")
             for app in apps:
-                check_app(app, build_paths)
+                check_app(app, build_paths, release=True)
         finally:
             subprocess.run(("hdiutil", "detach", "-quiet", mount), check=True)
 
