@@ -37,7 +37,7 @@ allowed = {'pip/main.m', 'pip/window.m', 'pip/preferences.m', 'pip.xcodeproj/pro
 allowed.update({
     readme_icon, 'docs/BUILD.md', 'docs/LOCALIZATION.md', 'docs/RELEASE-PREVIEW.md',
     'docs/release-notes/3.1/RELEASE-NOTES.md', 'pip/Localization.h', 'pip/Localization.m',
-    'scripts/test-localization.sh', 'scripts/test-upstream-ui.sh',
+    'scripts/macos_privacy.py', 'scripts/test-localization.sh', 'scripts/test-upstream-ui.sh',
     'tests/LocalizationTests.m', 'tests/UpstreamUITests.m', 'tests/check_localization.py',
 })
 allowed.update(f'pip/{code}.lproj/{table}' for code in locales for table in tables)

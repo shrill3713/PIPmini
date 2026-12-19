@@ -7,7 +7,10 @@ set(CMAKE_OSX_DEPLOYMENT_TARGET 11.0)
 
 project(PiP)
 
-add_compile_options(-fobjc-arc -Wno-deprecated-declarations -Wno-format)
+add_compile_options(-fobjc-arc -Wno-deprecated-declarations -Wno-format
+  "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=." "-ffile-prefix-map=${CMAKE_BINARY_DIR}=."
+)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 set(frameworks AVFoundation Cocoa VideoToolbox AudioToolbox CoreMedia QuartzCore OpenGL Metal MetalKit PIP SkyLight ScreenCaptureKit)
 list(TRANSFORM frameworks PREPEND "-framework ")
@@ -44,3 +47,9 @@ foreach(language en zh-Hans zh-Hant ja ko ru)
       "${CMAKE_CURRENT_BINARY_DIR}/${language}.lproj")
 endforeach()
 add_dependencies(pip pip_localizations)
+
+add_custom_command(TARGET pip POST_BUILD
+  COMMAND codesign --force --timestamp=none --sign - "$<TARGET_FILE:pip>"
+  COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/scripts/macos_privacy.py"
+    "$<TARGET_FILE:pip>" --build-path "${CMAKE_SOURCE_DIR}" --build-path "${CMAKE_BINARY_DIR}"
+  VERBATIM)
