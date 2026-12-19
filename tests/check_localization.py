@@ -10,25 +10,37 @@ def read(path):
     return json.loads(subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(path)]))
 
 english = read(root / 'pip/en.lproj/Localizable.strings')
+locales = ('en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'ru')
+tables = ('Localizable.strings', 'InfoPlist.strings')
 placeholder = re.compile(r'%(?:\d+\$)?(?:@|s|u|d|f)')
 app = root / 'build/Release/PIPmini.app'
-for code in ['en', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'ru']:
+for code in locales:
     values = read(root / f'pip/{code}.lproj/Localizable.strings')
     assert values.keys() == english.keys(), f'{code}: missing or extra keys'
     for key, value in values.items():
         assert value.strip(), f'{code}: empty {key}'
         assert placeholder.findall(value) == placeholder.findall(key), f'{code}: placeholders in {key}'
-    for table in ['Localizable.strings', 'InfoPlist.strings']:
+    for table in tables:
         source = read(root / f'pip/{code}.lproj/{table}')
         if app.exists():
             bundled = read(app / f'Contents/Resources/{code}.lproj/{table}')
             assert source == bundled, f'{code}: stale bundled {table}'
 
-# Network, capture, permissions and build defaults must remain upstream's.
+# Preserve upstream network, capture and image assets. The README has its own icon.
+readme_icon = 'img/pip-readme.svg'
 unchanged = ['airplay', 'airplay_sender', 'img', 'pip/HLSPlayer.m',
              'pip/airplaySender.m', 'pip/window.h', 'pip/incbin.h']
-subprocess.run(['git', 'diff', '--exit-code', '5d48a2f', '--', *unchanged], cwd=root, check=True)
+subprocess.run(['git', 'diff', '--exit-code', '5d48a2f', '--', *unchanged,
+                f':(exclude,literal){readme_icon}'], cwd=root, check=True)
 allowed = {'pip/main.m', 'pip/window.m', 'pip/preferences.m', 'pip.xcodeproj/project.pbxproj', 'CMakeLists.txt', 'run.sh', 'pip/preferences.h', 'pip/info.plist', 'pip/receiver.m', 'package.sh', 'settings.py', 'README.md'}
+# These fork files were added after the upstream baseline was set.
+allowed.update({
+    readme_icon, 'docs/BUILD.md', 'docs/LOCALIZATION.md', 'docs/RELEASE-PREVIEW.md',
+    'docs/release-notes/3.1/RELEASE-NOTES.md', 'pip/Localization.h', 'pip/Localization.m',
+    'scripts/test-localization.sh', 'scripts/test-upstream-ui.sh',
+    'tests/LocalizationTests.m', 'tests/UpstreamUITests.m', 'tests/check_localization.py',
+})
+allowed.update(f'pip/{code}.lproj/{table}' for code in locales for table in tables)
 changed = set(subprocess.check_output(['git', 'diff', '--name-only', '5d48a2f'], cwd=root, text=True).splitlines())
 assert changed <= allowed, f'Unexpected upstream changes: {changed - allowed}'
 # In particular, don't repeat the previous permission/menu regression.
